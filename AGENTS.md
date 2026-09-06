@@ -7,7 +7,7 @@ Este é o portfólio público de Rodrigo Vieira Lima. A página deve apresentar 
 ## Fonte de verdade profissional
 
 - `src/data/portfolio.ts` é a fonte única para empresas, cargos, períodos, resumos, destaques e habilidades.
-- `docs/personal/Profile.pdf` é uma fonte documental complementar exportada do LinkedIn; informações aproveitadas na página devem primeiro ser consolidadas em `src/data/portfolio.ts`.
+- `docs/personal/Profile.pdf` e `docs/personal/Curriculo Rodrigo Vieira 2026.pdf` são fontes documentais complementares; informações aproveitadas na página devem primeiro ser consolidadas em `src/data/portfolio.ts`.
 - Não inclua experiências, resultados, métricas, projetos, certificações ou tecnologias que não estejam confirmados nesse arquivo ou pelo Rodrigo.
 - Ao adicionar um case público, defina primeiro seu tipo e dados em `src/data/` e só depois crie sua apresentação.
 
@@ -27,8 +27,8 @@ App
 ├── Header              navegação fixa e alternância de tema
 ├── Hero                abertura em etapas, posicionamento profissional e CTAs
 ├── About               resumo profissional e habilidades
-├── Experience          carrossel baseado em dados tipados
-│   └── Carousel        controles, indicadores e navegação por teclado
+├── Experience          cards com detalhes expansíveis internamente
+│   └── CardCarousel    grade animada, linear e responsiva
 ├── Portfolio           projetos independentes em carrossel
 ├── Education           formação acadêmica
 └── Contact             formulário validado que abre mailto:
@@ -45,7 +45,7 @@ App
 - O header usa o novo símbolo geométrico da marca: `src/assets/logo/logo-rv.png` no tema claro e `src/assets/logo/logo-rv-monochrome.png` no tema escuro. Ambos são PNGs transparentes, sem fundo ou texto sobreposto.
 - `src/assets/brand/` preserva os arquivos-fonte entregues da identidade visual, `src/assets/logo/` concentra as variantes usadas pela interface e `src/assets/personal/` as fotos pessoais. Não deixe assets diretamente na raiz de `src/assets/`; novos tipos de imagem devem usar uma subpasta semântica própria quando forem adicionados.
 - Marcas de empresas ficam em `src/assets/experience/`, projetos em `src/assets/projects/` e instituições em `src/assets/education/`.
-- Os carrosséis de experiência e projetos devem ter controles acessíveis, navegação por teclado e não devem avançar automaticamente.
+- Os carrosséis de experiência e projetos devem ter controles acessíveis, navegação por teclado e não devem avançar automaticamente. A experiência usa até três cards simultâneos, navegação sem ciclo e detalhes expansíveis dentro do card ativo; ao expandir um card, os vizinhos são reduzidos sem perder sua identificação ou ação.
 - O retrato principal é `src/assets/personal/personalPhoto.jpg`: no Hero, ele ocupa todo o card e é recortado por CSS, mantendo sua orientação original. Pré-carregue e decodifique a foto antes do fade de entrada, e informe suas dimensões intrínsecas para evitar saltos de layout. Visualmente, o card fica à esquerda do texto; preserve a ordem semântica do texto antes dele. Reserve a altura final do bloco de texto durante a abertura. Mantenha o `alt="Rodrigo Vieira Lima"` e não inclua texto sobre a foto; o link do LinkedIn permanece como detalhe externo, à esquerda do card.
 - O tema usa branco, preto e os tons da nova marca: verde vivo (`#00ea90`), verde secundário (`#0ca579`) e cinzas (`#6b6b6b` e `#c1c1c1`). Use variantes de contraste quando a cor for aplicada a texto ou foco.
 - O fundo contém apenas partículas desfocadas decorativas. Ele deve permanecer com `aria-hidden`, não capturar ponteiro e respeitar `prefers-reduced-motion`.

@@ -6,7 +6,7 @@ O portfólio apresenta quem Rodrigo Vieira Lima é profissionalmente, sua trajet
 
 ## Conteúdo confirmado
 
-As informações profissionais são mantidas em `src/data/portfolio.ts` e incluem experiência na Hitss Brasil, Levva, QUAY e Nasajon; a progressão de qualidade de software para desenvolvimento frontend; o projeto independente LIPCAT/UFRJ; formação na FAETERJ-Rio e no IFRJ; e as competências confirmadas nos currículos. `docs/personal/Profile.pdf` funciona como referência documental complementar, mas os dados exibidos continuam centralizados no arquivo tipado.
+As informações profissionais são mantidas em `src/data/portfolio.ts` e incluem experiência na Hitss Brasil, Levva, QUAY e Nasajon; a progressão de qualidade de software para desenvolvimento frontend; o projeto independente LIPCAT/UFRJ; formação na FAETERJ-Rio e no IFRJ; e as competências confirmadas nos currículos. `docs/personal/Profile.pdf` e `docs/personal/Curriculo Rodrigo Vieira 2026.pdf` funcionam como referências documentais complementares, mas os dados exibidos continuam centralizados no arquivo tipado.
 
 ## Requisitos funcionais
 
@@ -15,7 +15,7 @@ As informações profissionais são mantidas em `src/data/portfolio.ts` e inclue
 3. Oferecer temas claro e escuro; usar a preferência do sistema no primeiro acesso e permitir troca manual persistida.
 4. Exibir fundo decorativo de partículas desfocadas, contínuo, sem interação por mouse e desativável para pessoas que preferem reduzir movimento.
 5. Exibir formulário com validação de nome, e-mail e mensagem e abertura segura de `mailto:`; não enviar nem salvar dados.
-6. Exibir experiências e projetos em carrosséis separados, com controles por botões, indicadores e teclado, sem rotação automática.
+6. Exibir as experiências em um carrossel linear de cards resumidos, com até três empresas visíveis no desktop, adaptação responsiva, setas apenas quando houver conteúdo no respectivo sentido e detalhes expansíveis dentro do card escolhido. Durante a expansão, o card ativo ganha espaço e os demais são reduzidos, sem deslocar os detalhes para fora da faixa. O projeto permanece em carrossel próprio. Nenhum carrossel avança automaticamente.
 7. Apresentar o LIPCAT como projeto independente, sem período ou vínculo empresarial.
 8. Exibir a formação acadêmica confirmada com as identidades visuais da FAETERJ-Rio e do IFRJ.
 9. Exibir uma abertura inicial em quatro etapas de um segundo: título, retrato, função e descrição, depois o restante da página. A rolagem deve ficar bloqueada até a última etapa; pessoas com `prefers-reduced-motion` recebem a página completa de imediato.
@@ -46,3 +46,4 @@ As informações profissionais são mantidas em `src/data/portfolio.ts` e inclue
 3. A navegação por teclado e a responsividade não regressam.
 4. Novos comportamentos têm testes adequados.
 5. `make check` passa antes da entrega.
+6. A navegação das experiências para no primeiro e no último conjunto, sem formar ciclo.

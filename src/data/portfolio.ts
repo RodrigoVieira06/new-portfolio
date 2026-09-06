@@ -46,11 +46,12 @@ export const experiences: Experience[] = [
     summary:
       'Construção e evolução do frontend de um sistema de gestão de redes para a Claro, com arquitetura multirepo e de microfrontends.',
     highlights: [
-      'React, TypeScript, Vite Module Federation, Zustand e pnpm',
-      'BFFs em NestJS e FastAPI e integrações com APIs',
-      'Biblioteca interna com Rspack e Storybook publicada no Nexus',
-      'Testes com Jest, padronização com Biome e definições técnicas',
-      'Mentoria, apresentações técnicas e demonstrações da solução',
+      'Estruturação e início da aplicação React em arquitetura multirepo e de microfrontends com Vite Module Federation.',
+      'Criação do boilerplate e definição dos padrões das microaplicações com React Router, Zustand, React Hook Form, Zod, Axios, Jest e React Testing Library.',
+      'Integrações com BFFs em NestJS e FastAPI e participação na implementação da arquitetura do frontend.',
+      'Orientação de desenvolvedores juniores, apresentações técnicas e demonstrações da solução para desenvolvedores e stakeholders.',
+      'Criação de biblioteca interna de componentes com React, Rspack e Storybook, publicada como pacote NPM em um Nexus privado.',
+      'Participação na evolução do produto desde a concepção até a utilização em produção pelo cliente.',
     ],
   },
   {
@@ -61,23 +62,22 @@ export const experiences: Experience[] = [
     summary:
       'Desenvolvimento de um UI Kit interno com componentes reutilizáveis, distribuídos como pacotes NPM em uma estrutura gerenciada com Lerna.',
     highlights: [
-      'React, TypeScript, Ant Design e Lerna',
-      'Jest e React Testing Library',
-      'Rollup, TSup, Storybook, ESLint e Prettier',
-      'Pipelines de CI/CD com GitHub Actions',
+      'Criação de componentes reutilizáveis com React, TypeScript e Ant Design, distribuídos como pacotes NPM com Lerna.',
+      'Implementação de testes unitários e de componentes com Jest e React Testing Library.',
+      'Configuração de build com Rollup, documentação no Storybook e padronização com ESLint e Prettier.',
     ],
   },
   {
     company: 'QUAY',
     role: 'Desenvolvedor Frontend Pleno',
-    period: 'ago. 2024 — nov. 2024',
+    period: 'ago. 2024 — out. 2024',
     image: quayLogo,
     summary:
       'Desenvolvimento de uma aplicação web de gestão de recursos humanos para a SOMA RH.',
     highlights: [
-      'Angular 17, TypeScript e Ng Zorro',
-      'Interfaces com cálculos dinâmicos inspiradas em planilhas',
-      'Versionamento com Git e acompanhamento no Azure DevOps',
+      'Desenvolvimento da aplicação com Angular 17, TypeScript e Ng Zorro.',
+      'Criação de interfaces com cálculos dinâmicos inspiradas em planilhas.',
+      'Versionamento com Git e acompanhamento das entregas no Azure DevOps.',
     ],
   },
   {
@@ -88,9 +88,9 @@ export const experiences: Experience[] = [
     summary:
       'Desenvolvimento e evolução de aplicações para automação de processos internos e sistemas de RH integrados a APIs.',
     highlights: [
-      'Angular, TypeScript, JavaScript, SCSS, Webpack e Docker',
-      'Flutter, Dart, Clean Architecture e testes unitários',
-      'Internacionalização e organização multirepo',
+      'Desenvolvimento de aplicações web para automação de processos internos, com integração a APIs.',
+      'Manutenção de sistemas de RH com Angular, TypeScript, JavaScript, SCSS, Webpack e Docker.',
+      'Desenvolvimento de aplicação de autoadmissão com Flutter, Dart, Clean Architecture, testes unitários, internacionalização e organização multirepo.',
     ],
     previousRoles: [
       {
