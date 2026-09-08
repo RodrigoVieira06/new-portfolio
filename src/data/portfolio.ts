@@ -18,6 +18,8 @@ export type Experience = {
     summary: string
   }[]
   image: string
+  imageWidth: number
+  imageHeight: number
 }
 
 export type Project = {
@@ -26,6 +28,8 @@ export type Project = {
   summary: string
   highlights: string[]
   image: string
+  imageWidth: number
+  imageHeight: number
 }
 
 export type Education = {
@@ -33,6 +37,8 @@ export type Education = {
   course: string
   period?: string
   image: string
+  imageWidth: number
+  imageHeight: number
 }
 
 export type Skill = { name: string; category: string; iconUrl: string }
@@ -43,6 +49,8 @@ export const experiences: Experience[] = [
     role: 'Desenvolvedor Frontend Sênior',
     period: 'fev. 2025 — atual',
     image: hitssLogo,
+    imageWidth: 976,
+    imageHeight: 976,
     summary:
       'Construção e evolução do frontend de um sistema de gestão de redes para a Claro, com arquitetura multirepo e de microfrontends.',
     highlights: [
@@ -59,6 +67,8 @@ export const experiences: Experience[] = [
     role: 'Desenvolvedor Frontend Pleno',
     period: 'out. 2024 — dez. 2024',
     image: levvaLogo,
+    imageWidth: 200,
+    imageHeight: 200,
     summary:
       'Desenvolvimento de um UI Kit interno com componentes reutilizáveis, distribuídos como pacotes NPM em uma estrutura gerenciada com Lerna.',
     highlights: [
@@ -72,6 +82,8 @@ export const experiences: Experience[] = [
     role: 'Desenvolvedor Frontend Pleno',
     period: 'ago. 2024 — out. 2024',
     image: quayLogo,
+    imageWidth: 200,
+    imageHeight: 200,
     summary:
       'Desenvolvimento de uma aplicação web de gestão de recursos humanos para a SOMA RH.',
     highlights: [
@@ -85,6 +97,8 @@ export const experiences: Experience[] = [
     role: 'Desenvolvedor Frontend Júnior',
     period: 'jan. 2022 — mai. 2024',
     image: nasajonLogo,
+    imageWidth: 500,
+    imageHeight: 520,
     summary:
       'Desenvolvimento e evolução de aplicações para automação de processos internos e sistemas de RH integrados a APIs.',
     highlights: [
@@ -112,6 +126,8 @@ export const projects: Project[] = [
     name: 'LIPCAT',
     context: 'Projeto independente',
     image: lipcatLogo,
+    imageWidth: 200,
+    imageHeight: 200,
     summary:
       'Desenvolvimento para o LIPCAT/UFRJ de uma aplicação web composta por landing page e sistema interno integrado a APIs.',
     highlights: [
@@ -129,12 +145,16 @@ export const education: Education[] = [
     course: 'Tecnologia em Análise e Desenvolvimento de Sistemas',
     period: 'ago. 2017 — dez. 2022',
     image: faeterjLogo,
+    imageWidth: 180,
+    imageHeight: 180,
   },
   {
     institution: 'IFRJ',
     course: 'Técnico em Petróleo e Gás integrado ao ensino médio',
     period: '2010 — 2016',
     image: ifrjLogo,
+    imageWidth: 1016,
+    imageHeight: 1256,
   },
 ]
 

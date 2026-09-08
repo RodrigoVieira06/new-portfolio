@@ -85,6 +85,8 @@ export function Hero({ openingStage }: HeroProps) {
               width={3264}
               height={4928}
               loading="eager"
+              decoding="async"
+              fetchPriority="high"
             />
           </div>
           <div className="hero__orbit orbit--one" />

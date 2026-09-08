@@ -13,7 +13,14 @@ export function Education() {
         {education.map((item, index) => (
           <article className="education-card" key={item.institution}>
             <div className="education-card__logo">
-              <img src={item.image} alt={`Logo da ${item.institution}`} />
+              <img
+                src={item.image}
+                alt={`Logo da ${item.institution}`}
+                width={item.imageWidth}
+                height={item.imageHeight}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="education-card__content text-backdrop">
               <span>0{index + 1}</span>

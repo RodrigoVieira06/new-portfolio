@@ -9,6 +9,7 @@ triggers:
   - "tema"
   - "componentes"
   - "testes"
+  - "seo"
 ---
 
 # Portfólio de Rodrigo Vieira Lima
@@ -24,6 +25,7 @@ Antes de alterar o projeto, leia nesta ordem:
 3. `docs/ARCHITECTURE.md`
 4. `src/data/portfolio.ts` quando a mudança tocar conteúdo profissional
 5. `package.json`, `Makefile`, `biome.json`, `jest.config.cjs` e `lefthook.yml` quando a mudança tocar qualidade, scripts ou dependências
+6. `index.html`, `public/robots.txt`, `public/sitemap.xml` e `scripts/check-seo.mjs` quando a mudança tocar conteúdo indexável, domínio, metadados ou descoberta
 
 ## Objetivo
 
@@ -55,12 +57,23 @@ O site apresenta quem Rodrigo é profissionalmente, sua trajetória e os trabalh
 - Tecnologias confirmadas podem usar logotipos decorativos do Simple Icons, mas o nome da tecnologia deve continuar visível em texto.
 - O formulário é `mailto:` validado; não adicione backend, analytics ou persistência sem solicitação explícita.
 
+## Regras de SEO
+
+- Trate SEO como requisito permanente, não como ajuste opcional de publicação.
+- Preserve em `index.html`: `lang="pt-BR"`, título e descrição específicos, canonical HTTPS absoluto, robots, Open Graph, Twitter Card e JSON-LD `Person` coerente com o conteúdo visível.
+- Use `https://rodrigovieira.vercel.app/` como origem canônica. Quando houver mudança de domínio, atualize atomicamente todas as ocorrências em `index.html`, `public/robots.txt`, `public/sitemap.xml`, `scripts/check-seo.mjs` e documentação.
+- Metadados e dados estruturados seguem as mesmas regras de veracidade de `src/data/portfolio.ts`; valide também links sociais antes de publicá-los.
+- Mantenha `robots.txt`, sitemap e favicon acessíveis em `public/`. O favicon atual pode representar a marca nos metadados sociais até existir um card específico aprovado. Não bloqueie a página pública nem use `noindex` sem decisão explícita.
+- Preserve um único `h1`, títulos hierárquicos, landmarks semânticos e texto rastreável. Não crie conteúdo exclusivo para robôs, `keywords` ou texto profissional apenas em imagens.
+- Declare largura e altura de imagens, priorize somente a imagem principal e adie imagens abaixo da dobra para proteger Core Web Vitals.
+- Ao alterar conteúdo indexável, domínio, head ou arquivos públicos, atualize `scripts/check-seo.mjs` se necessário e execute `pnpm seo:check`.
+
 ## Qualidade obrigatória
 
 1. Crie ou atualize testes para comportamentos e conteúdos relevantes.
-2. Rode `make check` antes de concluir.
+2. Rode `make check`, incluindo a validação de SEO, antes de concluir.
 3. Se o comando via pnpm não estiver disponível no ambiente, rode os binários locais equivalentes para Biome, TypeScript, Jest e Vite e informe isso.
-4. Mantenha o pre-commit funcional: ele executa `pnpm lint` e `pnpm test`.
+4. Mantenha o pre-commit funcional: ele executa `pnpm lint`, `pnpm test` e `pnpm seo:check`.
 5. Não entregue mudanças com lint, testes, build ou `git diff --check` falhando.
 
 ## Documentação

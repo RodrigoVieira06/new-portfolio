@@ -22,6 +22,8 @@ App
     └── useContactForm  schema Zod + React Hook Form
 ```
 
+Fora da árvore React, `index.html` concentra os metadados de descoberta e o JSON-LD, enquanto `public/robots.txt` e `public/sitemap.xml` publicam as diretivas de rastreamento. `scripts/check-seo.mjs` impede divergências entre esses arquivos e a origem canônica.
+
 ## Decisões
 
 - `src/data/portfolio.ts` é a fonte única para experiências, progressão de cargos, projetos, formação e skills. Os currículos em `docs/personal/` são referências documentais complementares; alterar os dados tipados antes de alterar a visualização.
@@ -40,6 +42,8 @@ App
 - `CardCarousel` é um componente reutilizável que mantém o início da janela visível, exibe até três cards no desktop, dois em telas intermediárias e um no mobile. Quando recebe um índice expandido, redistribui suas colunas para ampliar o item ativo e reduzir os demais com uma transição de grade. As setas e o teclado movem a janela em uma posição, recolhem a expansão atual, respeitam os limites e não criam ciclo; o rodapé informa intervalo e progresso.
 - `Experience` usa cards resumidos clicáveis e mantém o índice da empresa expandida. A seleção insere contexto, atuações e, quando existente, `previousRoles` dentro do próprio card; clicar novamente o recolhe. Os cards vizinhos preservam logo e empresa em uma apresentação reduzida, permanecendo selecionáveis. `Portfolio` conserva o `Carousel` de peça única e usa `src/assets/projects/`, mantendo LIPCAT fora do histórico empresarial. `Education` usa `src/assets/education/` para FAETERJ-Rio e IFRJ.
 - O formulário usa `mailto:`. Não inventar endpoint. Se houver backend, trocar a implementação de `onSubmit` no hook e manter o schema e os testes.
+- A origem canônica é `https://rodrigovieira.vercel.app/`. O HTML publica metadados descritivos, Open Graph, Twitter Card e um JSON-LD `Person` formado somente por dados profissionais confirmados. `public/` contém o favicon atual, usado também nos metadados sociais, além de `robots.txt` e sitemap.
+- Fontes externas usam conexões antecipadas no documento. O retrato do Hero tem prioridade alta; imagens abaixo da dobra declaram dimensões, decodificação assíncrona e carregamento adiado para reduzir disputa de rede e deslocamento de layout.
 
 ## Regras de evolução
 
@@ -47,13 +51,13 @@ App
 2. Escrever/atualizar testes antes ou junto da regra de interface alterada.
 3. Manter HTML semântico, foco visível e contrastes adequados.
 4. Nunca adicionar informação profissional não confirmada pelo currículo ou por Rodrigo.
-5. Antes de entregar: `make check`.
+5. Antes de entregar: `make check`, incluindo `pnpm seo:check`.
 
 ## Qualidade
 
 - Jest e Testing Library cobrem o conteúdo estrutural, posicionamento profissional, alternância de tema, limites da navegação dos carrosséis, expansão das experiências, progressão de carreira, formação e validação do formulário.
-- Biome faz lint, formatação e organização de imports.
-- Lefthook executa lint e testes no pre-commit. `make check` reúne lint, testes e build.
+- Biome faz lint, formatação e organização de imports. `scripts/check-seo.mjs` valida os metadados essenciais, a origem canônica, os arquivos de descoberta e os ativos públicos.
+- Lefthook executa lint, testes e validação de SEO no pre-commit. `make check` reúne lint, testes, build e a mesma validação de SEO.
 - Consulte `AGENTS.md` e `docs/REQUIREMENTS.md` para as regras completas de evolução.
 
 ## Limites

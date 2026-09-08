@@ -59,12 +59,23 @@ App
 - O formulário valida nome, e-mail e mensagem com Zod e abre o cliente de e-mail para `rodrigovlima06@gmail.com`.
 - Não crie endpoint, persistência ou envio de terceiros sem uma decisão explícita.
 
+## SEO e descoberta
+
+- Preserve em `index.html` título e descrição únicos, idioma `pt-BR`, URL canônica absoluta, diretivas de indexação, metadados Open Graph/Twitter e JSON-LD do tipo `Person`.
+- A origem pública canônica é `https://rodrigovieira.vercel.app/`. Se o domínio de produção mudar, atualize em conjunto `index.html`, `public/robots.txt`, `public/sitemap.xml`, `scripts/check-seo.mjs` e a documentação.
+- Dados estruturados e metadados também obedecem a `src/data/portfolio.ts`: não inclua cargo, vínculo, formação, tecnologia, perfil social ou outra informação profissional não confirmada.
+- Mantenha `public/robots.txt` liberando a página pública e apontando para `public/sitemap.xml`; toda URL publicada nesses arquivos deve ser absoluta, canônica e usar HTTPS.
+- Preserve `public/favicon.png`, que também representa a marca nos metadados sociais enquanto não houver um card específico aprovado. Imagens sociais devem possuir texto alternativo nos metadados; imagens de conteúdo devem declarar dimensões intrínsecas e usar carregamento adiado abaixo da dobra.
+- Preserve apenas um `h1`, a hierarquia progressiva de títulos e elementos semânticos (`main`, `section`, `article`, `nav`, `footer`). Conteúdo relevante não deve existir somente como imagem ou depender de interação para ser identificado.
+- Não adicione `noindex`, bloqueios no `robots.txt`, URLs provisórias, metatags `keywords`, conteúdo oculto para buscadores ou dados estruturados que não correspondam à página visível.
+- Toda mudança que afete URL pública, conteúdo indexável, metadados, estrutura semântica ou arquivos de descoberta deve atualizar a validação de SEO quando necessário e passar em `pnpm seo:check` como parte de `make check`.
+
 ## Qualidade obrigatória
 
 - Atualize ou inclua testes ao alterar comportamento, conteúdo relevante ou fluxos de interface.
 - Use Jest e Testing Library. Os testes atuais cobrem áreas principais, alternância de tema, logo por tema, navegação ativa e validação do formulário.
-- Antes de entregar, execute `make check` (lint, testes e build). Se o wrapper do pnpm estiver indisponível, execute os binários locais equivalentes e informe o motivo.
-- O pre-commit executa `pnpm lint` e `pnpm test`; mantenha ambos aprovados.
+- Antes de entregar, execute `make check` (lint, testes, build e validação de SEO). Se o wrapper do pnpm estiver indisponível, execute os binários locais equivalentes e informe o motivo.
+- O pre-commit executa `pnpm lint`, `pnpm test` e `pnpm seo:check`; mantenha todos aprovados.
 - Formate e organize imports com Biome. Não use `any`.
 
 ## Documentação

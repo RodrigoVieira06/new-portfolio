@@ -39,6 +39,10 @@ export function Experience() {
               <img
                 src={experience.image}
                 alt={`Logo da ${experience.company}`}
+                width={experience.imageWidth}
+                height={experience.imageHeight}
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="experience-summary-card__copy">

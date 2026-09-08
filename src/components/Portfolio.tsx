@@ -20,6 +20,10 @@ export function Portfolio() {
               <img
                 src={project.image}
                 alt={`Logo do projeto ${project.name}`}
+                width={project.imageWidth}
+                height={project.imageHeight}
+                loading="lazy"
+                decoding="async"
               />
               <span>{project.context}</span>
             </div>

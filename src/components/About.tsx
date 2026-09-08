@@ -28,7 +28,15 @@ export function About() {
         <div className="skills-grid">
           {skills.map(({ name, category, iconUrl }) => (
             <article className="skill-card" key={name}>
-              <img className="skill-card__icon" src={iconUrl} alt="" />
+              <img
+                className="skill-card__icon"
+                src={iconUrl}
+                alt=""
+                width={23}
+                height={23}
+                loading="lazy"
+                decoding="async"
+              />
               <div>
                 <strong>{name}</strong>
                 <span>{category}</span>

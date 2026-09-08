@@ -5,6 +5,8 @@ pre-commit:
       run: pnpm lint
     test:
       run: pnpm test
+    seo:
+      run: pnpm seo:check
 
 commit-msg:
   commands:

@@ -10,6 +10,7 @@ Portfólio pessoal de Rodrigo Vieira Lima, Desenvolvedor Frontend Sênior. A pá
 - React Hook Form + Zod no formulário de contato
 - Jest + Testing Library para componentes e hooks críticos
 - Biome, Lefthook e Conventional Commits para qualidade contínua
+- SEO técnico com metadados sociais, JSON-LD, sitemap e validação automatizada
 
 ## Início rápido
 
@@ -31,8 +32,9 @@ O aplicativo abrirá em `http://localhost:5173`.
 | `make dev` | Inicia o servidor local. |
 | `make test` | Executa testes unitários. |
 | `make lint` | Analisa código com Biome. |
+| `make seo-check` | Valida metadados e arquivos de descoberta. |
 | `make build` | Gera build de produção. |
-| `make check` | Executa lint, testes e build. |
+| `make check` | Executa lint, testes, build e validação de SEO. |
 
 ## Estrutura
 
@@ -51,6 +53,8 @@ src/
   lib/            # Utilitários
   styles/         # Tokens e estilos SCSS globais
   test/           # Configuração compartilhada dos testes
+public/           # Robots, sitemap e ativos estáticos de compartilhamento
+scripts/          # Validações locais do projeto
 docs/             # Requisitos, arquitetura e referências documentais
 .codex/skills/    # Skills locais para continuidade e revisão
 ```
@@ -64,6 +68,7 @@ docs/             # Requisitos, arquitetura e referências documentais
 - Arquivos-fonte da marca ficam em `src/assets/brand/`, variantes usadas pela interface em `src/assets/logo/` e as demais imagens em subpastas semânticas por finalidade.
 - O fundo usa partículas desfocadas apenas como elemento decorativo e respeita a preferência de redução de movimento.
 - Toda mudança de comportamento ou conteúdo relevante deve incluir testes e passar em `make check`.
+- URL canônica, metadados, dados estruturados, sitemap e `robots.txt` devem permanecer coerentes e passar em `pnpm seo:check`.
 
 Consulte [os requisitos](docs/REQUIREMENTS.md), [a arquitetura](docs/ARCHITECTURE.md), [o guia de desenvolvimento](AGENTS.md) e [a skill local](.codex/skills/portfolio-frontend/SKILL.md).
 
@@ -73,4 +78,4 @@ O formulário abre o cliente de e-mail do visitante para `rodrigovlima06@gmail.c
 
 ## Contribuição
 
-Use Commits Convencionais, por exemplo: `feat(contact): validate email field`. O pre-commit executa lint e testes. Consulte [o guia de desenvolvimento](AGENTS.md) antes de adicionar novas seções.
+Use Commits Convencionais, por exemplo: `feat(contact): validate email field`. O pre-commit executa lint, testes e validação de SEO. Consulte [o guia de desenvolvimento](AGENTS.md) antes de adicionar novas seções.

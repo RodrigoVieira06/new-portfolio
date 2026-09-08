@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
+    "seo:check": "node scripts/check-seo.mjs",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",

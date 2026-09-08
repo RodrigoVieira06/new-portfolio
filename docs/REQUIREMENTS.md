@@ -19,6 +19,7 @@ As informações profissionais são mantidas em `src/data/portfolio.ts` e inclue
 7. Apresentar o LIPCAT como projeto independente, sem período ou vínculo empresarial.
 8. Exibir a formação acadêmica confirmada com as identidades visuais da FAETERJ-Rio e do IFRJ.
 9. Exibir uma abertura inicial em quatro etapas de um segundo: título, retrato, função e descrição, depois o restante da página. A rolagem deve ficar bloqueada até a última etapa; pessoas com `prefers-reduced-motion` recebem a página completa de imediato.
+10. Permitir indexação da página pública com URL canônica, metadados sociais, dados estruturados profissionais, `robots.txt` e sitemap coerentes entre si.
 
 ## Requisitos de conteúdo e tom
 
@@ -47,3 +48,6 @@ As informações profissionais são mantidas em `src/data/portfolio.ts` e inclue
 4. Novos comportamentos têm testes adequados.
 5. `make check` passa antes da entrega.
 6. A navegação das experiências para no primeiro e no último conjunto, sem formar ciclo.
+7. O documento mantém um único `h1`, hierarquia de títulos, landmarks semânticos e metadados coerentes com o conteúdo visível.
+8. `pnpm seo:check` valida canonical, metadados essenciais, JSON-LD, arquivos de descoberta e ativos públicos como parte de `make check`.
+9. Imagens declaram dimensões intrínsecas; somente conteúdo prioritário evita carregamento adiado.

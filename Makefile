@@ -1,9 +1,9 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install dev build test lint format check
+.PHONY: help install dev build test lint format seo-check check
 
 help:
-	@echo "make install | dev | build | test | lint | format | check"
+	@echo "make install | dev | build | test | lint | format | seo-check | check"
 
 install:
 	pnpm install
@@ -23,4 +23,7 @@ lint:
 format:
 	pnpm format
 
-check: lint test build
+seo-check:
+	pnpm seo:check
+
+check: lint test build seo-check
