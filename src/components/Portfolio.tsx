@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useState } from 'react'
 import { projects } from '../data/portfolio'
+import { useAnimatedCardSelection } from '../hooks/useCardTransition'
 import { ProjectCaseStudy } from './ProjectCaseStudy'
 import { SectionHeading } from './SectionHeading'
 import { BrandIcon } from './ui/brand-icon'
@@ -9,7 +9,7 @@ import { ExpandableCard } from './ui/expandable-card'
 import { PrimaryTechnologies } from './ui/primary-technologies'
 
 export function Portfolio() {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const [selectedIndex, setSelectedIndex] = useAnimatedCardSelection()
   return (
     <section className="section work" id="portfolio">
       <SectionHeading

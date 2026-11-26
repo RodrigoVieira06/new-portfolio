@@ -4,9 +4,12 @@ import {
   type KeyboardEvent,
   type ReactNode,
   useEffect,
+  useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
+import { runCardTransition } from '../../hooks/useCardTransition'
 
 type CardCarouselProps = {
   label: string
@@ -36,6 +39,8 @@ export function CardCarousel({
   onNavigate,
   onSelect,
 }: CardCarouselProps) {
+  const motionId = `carousel-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const lastPosition = useRef<string | null>(null)
   const rootRef = useRef<HTMLElement>(null)
   const focusSelected = useRef(false)
   const [visibleCount, setVisibleCount] = useState(() =>
@@ -97,13 +102,47 @@ export function CardCarousel({
     focusSelected.current = false
   }, [expandedIndex, windowStart])
 
+  useLayoutEffect(() => {
+    const position = `${startIndex}:${expandedIndex}:${visibleCount}`
+    const previous = lastPosition.current
+    lastPosition.current = position
+    if (
+      !previous ||
+      previous === position ||
+      typeof document.startViewTransition === 'function' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    const items = rootRef.current?.querySelectorAll<HTMLElement>(
+      '.card-carousel__item',
+    )
+    const animations = Array.from(items ?? []).map((item) =>
+      item.animate?.(
+        [
+          { opacity: 0.55, transform: 'translateY(10px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      ),
+    )
+    return () => {
+      animations.forEach((animation) => {
+        animation?.cancel()
+      })
+    }
+  }, [startIndex, expandedIndex, visibleCount])
+
   const showPrevious = () => {
-    onNavigate?.()
-    setStartIndex((current) => Math.max(0, current - 1))
+    runCardTransition(() => {
+      onNavigate?.()
+      setStartIndex((current) => Math.max(0, current - 1))
+    })
   }
   const showNext = () => {
-    onNavigate?.()
-    setStartIndex((current) => Math.min(maxStartIndex, current + 1))
+    runCardTransition(() => {
+      onNavigate?.()
+      setStartIndex((current) => Math.min(maxStartIndex, current + 1))
+    })
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -174,6 +213,7 @@ export function CardCarousel({
               <fieldset
                 className="card-carousel__item"
                 key={itemLabels[itemIndex]}
+                style={{ viewTransitionName: `${motionId}-item-${itemIndex}` }}
               >
                 <legend className="sr-only">
                   {itemIndex + 1} de {children.length}: {itemLabels[itemIndex]}

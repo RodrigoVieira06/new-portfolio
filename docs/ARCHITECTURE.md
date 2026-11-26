@@ -28,6 +28,8 @@ Fora da árvore React, `index.html` concentra os metadados de descoberta e o JSO
 
 ## Decisões
 
+- `useAnimatedCardSelection` e `runCardTransition` coordenam mudanças de seleção e navegação com a View Transitions API. Cada card recebe um nome estável para interpolar posição e dimensões, com troca curta de opacidade. Cliques rápidos interrompem o efeito anterior e as atualizações pendentes são aplicadas na ordem; seleção e foco não esperam o fim da animação. Sem a API, os cards usam uma entrada curta via Web Animations. Com redução de movimento, as trocas são imediatas.
+
 - `SectionHeading` apresenta um único título por seção, sem numeração ou rótulo adicional, com descrição opcional.
 
 - `profile` em `src/data/portfolio.ts` concentra cargo, apresentação e biografia usados por Hero e About. A redação usa ações em primeira pessoa e informações confirmadas nos currículos; datas e cargos permanecem iguais.

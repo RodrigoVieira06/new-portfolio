@@ -1,12 +1,12 @@
-import { useState } from 'react'
 import { experiences } from '../data/portfolio'
+import { useAnimatedCardSelection } from '../hooks/useCardTransition'
 import { SectionHeading } from './SectionHeading'
 import { CardCarousel } from './ui/card-carousel'
 import { ExpandableCard } from './ui/expandable-card'
 import { PrimaryTechnologies } from './ui/primary-technologies'
 
 export function Experience() {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const [selectedIndex, setSelectedIndex] = useAnimatedCardSelection()
   return (
     <section className="section experience" id="experiencia">
       <SectionHeading
