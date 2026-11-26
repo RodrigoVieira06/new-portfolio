@@ -29,7 +29,8 @@ App
 ├── About               resumo profissional e habilidades
 ├── Experience          cards com detalhes expansíveis internamente
 │   └── CardCarousel    grade animada, linear e responsiva
-├── Portfolio           projetos independentes em carrossel
+├── Portfolio           projetos em cards expansíveis
+│   └── CardCarousel + ExpandableCard (compartilhados com Experience)
 ├── Education           formação acadêmica
 └── Contact             formulário validado que abre mailto:
     └── useContactForm  schema Zod e integração com React Hook Form
@@ -45,7 +46,7 @@ App
 - O header usa o novo símbolo geométrico da marca: `src/assets/logo/logo-rv.png` no tema claro e `src/assets/logo/logo-rv-monochrome.png` no tema escuro. Ambos são PNGs transparentes, sem fundo ou texto sobreposto.
 - `src/assets/brand/` preserva os arquivos-fonte entregues da identidade visual, `src/assets/logo/` concentra as variantes usadas pela interface e `src/assets/personal/` as fotos pessoais. Não deixe assets diretamente na raiz de `src/assets/`; novos tipos de imagem devem usar uma subpasta semântica própria quando forem adicionados.
 - Marcas de empresas ficam em `src/assets/experience/`, projetos em `src/assets/projects/` e instituições em `src/assets/education/`.
-- Os carrosséis de experiência e projetos devem ter controles acessíveis, navegação por teclado e não devem avançar automaticamente. A experiência usa até três cards simultâneos, navegação sem ciclo e detalhes expansíveis dentro do card ativo; ao expandir um card, os vizinhos são reduzidos sem perder sua identificação ou ação.
+- Os carrosséis de experiência e projetos devem ter controles acessíveis, navegação por teclado e não devem avançar automaticamente. A experiência usa até três cards simultâneos, navegação sem ciclo e detalhes expansíveis dentro do card ativo; ao expandir um card, as setas desaparecem e apenas os vizinhos imediatos de cada lado permanecem reduzidos, com identificação e ação, inclusive no mobile.
 - O retrato principal é `src/assets/personal/personalPhoto.jpg`: no Hero, ele ocupa todo o card e é recortado por CSS, mantendo sua orientação original. Pré-carregue e decodifique a foto antes do fade de entrada, e informe suas dimensões intrínsecas para evitar saltos de layout. Visualmente, o card fica à esquerda do texto; preserve a ordem semântica do texto antes dele. Reserve a altura final do bloco de texto durante a abertura. Mantenha o `alt="Rodrigo Vieira Lima"` e não inclua texto sobre a foto; o link do LinkedIn permanece como detalhe externo, à esquerda do card.
 - O tema usa branco, preto e os tons da nova marca: verde vivo (`#00ea90`), verde secundário (`#0ca579`) e cinzas (`#6b6b6b` e `#c1c1c1`). Use variantes de contraste quando a cor for aplicada a texto ou foco.
 - O fundo contém apenas partículas desfocadas decorativas. Ele deve permanecer com `aria-hidden`, não capturar ponteiro e respeitar `prefers-reduced-motion`.
@@ -76,10 +77,14 @@ App
 - Use Jest e Testing Library. Os testes atuais cobrem áreas principais, alternância de tema, logo por tema, navegação ativa e validação do formulário.
 - Antes de entregar, execute `make check` (lint, testes, build e validação de SEO). Se o wrapper do pnpm estiver indisponível, execute os binários locais equivalentes e informe o motivo.
 - O pre-commit executa `pnpm lint`, `pnpm test` e `pnpm seo:check`; mantenha todos aprovados.
+- `.github/workflows/quality.yml` executa instalação com lockfile congelado, lint, testes, SEO check e build em pull requests e pushes para `master`. Preserve o nome do job `quality`, usado como check obrigatório no GitHub e na Vercel.
+- A proteção da `master` deve exigir o check `quality` antes do merge. Na Vercel, configure o mesmo GitHub Action em Deployment Checks para impedir que uma build seja promovida ao domínio de produção antes da aprovação da pipeline.
 - Formate e organize imports com Biome. Não use `any`.
 
 ## Documentação
 
 - Consulte `docs/ARCHITECTURE.md` para a implementação atual.
 - Consulte `docs/REQUIREMENTS.md` para requisitos de produto, conteúdo e qualidade.
+- Consulte `docs/CONTENT_REVIEW.md` para os critérios da revisão editorial e a correspondência com os currículos.
 - Consulte `.codex/skills/portfolio-frontend/SKILL.md` antes de executar mudanças de frontend neste projeto.
+- Atualize este guia ao adicionar, remover ou alterar workflows em `.github/workflows/`.

@@ -4,9 +4,11 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 export const contactSchema = z.object({
-  name: z.string().min(2, 'Digite seu nome completo.'),
+  name: z.string().min(2, 'Informe um nome com pelo menos 2 caracteres.'),
   email: z.string().email('Digite um e-mail válido.'),
-  message: z.string().min(10, 'Conte um pouco mais sobre o projeto.'),
+  message: z
+    .string()
+    .min(10, 'Escreva uma mensagem com pelo menos 10 caracteres.'),
 })
 export type ContactValues = z.infer<typeof contactSchema>
 export function useContactForm() {

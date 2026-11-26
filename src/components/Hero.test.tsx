@@ -9,6 +9,9 @@ describe('Hero', () => {
       screen.getByRole('img', { name: 'Rodrigo Vieira Lima' }),
     ).toHaveClass('hero__portrait-image')
     expect(document.querySelector('.hero__description')).toBeInTheDocument()
+    expect(
+      screen.getByText(/Desenvolvo aplicações web com React e TypeScript/),
+    ).toBeVisible()
     expect(screen.queryByText('RV')).not.toBeInTheDocument()
     expect(screen.queryByText(/frontend engineer/i)).not.toBeInTheDocument()
   })
@@ -18,7 +21,7 @@ describe('Hero', () => {
 
     expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
       'href',
-      'https://linkedin.com/in/rodrigovieira12',
+      'https://www.linkedin.com/in/rodrigovieira12/',
     )
   })
 })

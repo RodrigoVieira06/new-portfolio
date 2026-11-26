@@ -5,8 +5,11 @@ import levvaLogo from '../assets/experience/levva.png'
 import nasajonLogo from '../assets/experience/nasajon.png'
 import quayLogo from '../assets/experience/quay.png'
 import lipcatLogo from '../assets/projects/lipcat.png'
+import meuDinheiroLogo from '../assets/projects/meu-dinheiro.png'
+import wppDiscretoLogo from '../assets/projects/wpp-discreto.png'
 
 export type Experience = {
+  primaryTechnologies: string[]
   company: string
   role: string
   period: string
@@ -22,7 +25,22 @@ export type Experience = {
   imageHeight: number
 }
 
+export type ProjectCaseStudy = {
+  background: string
+  availability: string
+  decisions: { title: string; description: string }[]
+  codeLinks: { label: string; url: string; description: string }[]
+}
+
 export type Project = {
+  caseStudy?: ProjectCaseStudy
+  category: string
+  primaryTechnologies: string[]
+  technologyLabels?: Record<string, string>
+  technologies: string[]
+  note?: string
+  repositoryUrl?: string
+  productionUrl?: string
   name: string
   context: string
   summary: string
@@ -43,79 +61,98 @@ export type Education = {
 
 export type Skill = { name: string; category: string; iconUrl: string }
 
+export const profile = {
+  links: {
+    github: 'https://github.com/RodrigoVieira06',
+    linkedin: 'https://www.linkedin.com/in/rodrigovieira12/',
+  },
+  role: 'Desenvolvedor Frontend Sênior',
+  introduction:
+    'Desenvolvo aplicações web com React e TypeScript. Trabalho com microfrontends, bibliotecas de componentes e integração com APIs e BFFs.',
+  biography: [
+    'Comecei em tecnologia em 2019, com automação de testes em sistemas ERP. Em 2022, passei a trabalhar com desenvolvimento frontend. Hoje sou Desenvolvedor Frontend Sênior na Hitss Brasil.',
+    'Estruturo aplicações React, defino padrões para microfrontends e desenvolvo bibliotecas de componentes. Também trabalho na integração com APIs e em BFFs com NestJS e FastAPI.',
+    'Também escrevo testes unitários e de componentes. Orientei desenvolvedores juniores e conduzi apresentações técnicas, além de acompanhar um produto desde a concepção até o uso em produção pelo cliente.',
+  ],
+}
+
 export const experiences: Experience[] = [
   {
     company: 'Hitss Brasil',
+    primaryTechnologies: ['React', 'TypeScript', 'Vite'],
     role: 'Desenvolvedor Frontend Sênior',
     period: 'fev. 2025 — atual',
     image: hitssLogo,
     imageWidth: 976,
     imageHeight: 976,
     summary:
-      'Construção e evolução do frontend de um sistema de gestão de redes para a Claro, com arquitetura multirepo e de microfrontends.',
+      'Na Hitss Brasil, desenvolvo o frontend de um sistema de gestão de redes para a Claro. A aplicação usa React e microfrontends organizados em repositórios separados.',
     highlights: [
-      'Estruturação e início da aplicação React em arquitetura multirepo e de microfrontends com Vite Module Federation.',
-      'Criação do boilerplate e definição dos padrões das microaplicações com React Router, Zustand, React Hook Form, Zod, Axios, Jest e React Testing Library.',
-      'Integrações com BFFs em NestJS e FastAPI e participação na implementação da arquitetura do frontend.',
-      'Orientação de desenvolvedores juniores, apresentações técnicas e demonstrações da solução para desenvolvedores e stakeholders.',
-      'Criação de biblioteca interna de componentes com React, Rspack e Storybook, publicada como pacote NPM em um Nexus privado.',
-      'Participação na evolução do produto desde a concepção até a utilização em produção pelo cliente.',
+      'Estruturei o frontend em React, com repositórios separados e microfrontends integrados por Vite Module Federation.',
+      'Criei a base das microaplicações e defini padrões com React Router, Zustand, React Hook Form, Zod e Axios, além de testes com Jest e React Testing Library.',
+      'Desenvolvi integrações com BFFs em NestJS e FastAPI e participei da implementação da arquitetura do frontend.',
+      'Orientei desenvolvedores juniores e conduzi apresentações técnicas e demonstrações para a equipe e outras pessoas envolvidas no projeto.',
+      'Criei uma biblioteca interna de componentes com React, Rspack e Storybook, distribuída como pacote NPM em um Nexus privado.',
+      'Contribuí para o desenvolvimento do produto desde a concepção até o uso em produção pelo cliente.',
     ],
   },
   {
     company: 'Levva',
+    primaryTechnologies: ['React', 'TypeScript', 'Ant Design'],
     role: 'Desenvolvedor Frontend Pleno',
     period: 'out. 2024 — dez. 2024',
     image: levvaLogo,
     imageWidth: 200,
     imageHeight: 200,
     summary:
-      'Desenvolvimento de um UI Kit interno com componentes reutilizáveis, distribuídos como pacotes NPM em uma estrutura gerenciada com Lerna.',
+      'Na Levva, trabalhei em um UI Kit interno para distribuir componentes React entre aplicações, com pacotes NPM gerenciados por Lerna.',
     highlights: [
-      'Criação de componentes reutilizáveis com React, TypeScript e Ant Design, distribuídos como pacotes NPM com Lerna.',
-      'Implementação de testes unitários e de componentes com Jest e React Testing Library.',
-      'Configuração de build com Rollup, documentação no Storybook e padronização com ESLint e Prettier.',
+      'Desenvolvi componentes reutilizáveis com React, TypeScript e Ant Design para o UI Kit.',
+      'Implementei testes unitários e de componentes com Jest e React Testing Library.',
+      'Configurei o build com Rollup, documentei os componentes no Storybook e padronizei o código com ESLint e Prettier.',
     ],
   },
   {
     company: 'QUAY',
+    primaryTechnologies: ['Angular 17', 'TypeScript', 'Ng Zorro'],
     role: 'Desenvolvedor Frontend Pleno',
     period: 'ago. 2024 — out. 2024',
     image: quayLogo,
     imageWidth: 200,
     imageHeight: 200,
     summary:
-      'Desenvolvimento de uma aplicação web de gestão de recursos humanos para a SOMA RH.',
+      'Na QUAY, desenvolvi interfaces para uma aplicação web de gestão de recursos humanos da SOMA RH.',
     highlights: [
-      'Desenvolvimento da aplicação com Angular 17, TypeScript e Ng Zorro.',
-      'Criação de interfaces com cálculos dinâmicos inspiradas em planilhas.',
-      'Versionamento com Git e acompanhamento das entregas no Azure DevOps.',
+      'Implementei telas com Angular 17, TypeScript e Ng Zorro.',
+      'Criei interfaces com cálculos dinâmicos e comportamento de planilhas.',
+      'Usei Git para versionar o código e Azure DevOps para acompanhar as entregas.',
     ],
   },
   {
     company: 'Nasajon',
+    primaryTechnologies: ['Angular', 'TypeScript', 'Flutter'],
     role: 'Desenvolvedor Frontend Júnior',
     period: 'jan. 2022 — mai. 2024',
     image: nasajonLogo,
     imageWidth: 500,
     imageHeight: 520,
     summary:
-      'Desenvolvimento e evolução de aplicações para automação de processos internos e sistemas de RH integrados a APIs.',
+      'Na Nasajon, trabalhei em aplicações web para automação de processos internos e em sistemas de RH. Também participei do desenvolvimento de um aplicativo de autoadmissão.',
     highlights: [
-      'Desenvolvimento de aplicações web para automação de processos internos, com integração a APIs.',
-      'Manutenção de sistemas de RH com Angular, TypeScript, JavaScript, SCSS, Webpack e Docker.',
-      'Desenvolvimento de aplicação de autoadmissão com Flutter, Dart, Clean Architecture, testes unitários, internacionalização e organização multirepo.',
+      'Desenvolvi interfaces integradas a APIs para automatizar processos internos.',
+      'Implementei funcionalidades e fiz manutenção em sistemas de RH com Angular, TypeScript, JavaScript, SCSS, Webpack e Docker.',
+      'Trabalhei em um aplicativo de autoadmissão com Flutter e Dart, usando Clean Architecture, testes unitários, internacionalização e repositórios separados.',
     ],
     previousRoles: [
       {
         role: 'Assistente de Testes e Qualidade de Software',
         period: 'nov. 2020 — jan. 2022',
-        summary: 'Automação de testes em sistemas ERP com Python.',
+        summary: 'Automatizei testes de sistemas ERP com Python.',
       },
       {
         role: 'Estagiário de Testes e Qualidade de Software',
         period: 'jul. 2019 — nov. 2020',
-        summary: 'Automação de testes em sistemas ERP com Python e Groovy.',
+        summary: 'Automatizei testes de sistemas ERP com Python e Groovy.',
       },
     ],
   },
@@ -123,26 +160,135 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
-    name: 'LIPCAT',
+    name: 'Wpp Discreto',
+    productionUrl: 'https://wpp-discreto.vercel.app/',
+    technologyLabels: { 'Chrome Extensions / Manifest V3': 'Manifest V3' },
+    primaryTechnologies: [
+      'TypeScript',
+      'Chrome Extensions / Manifest V3',
+      'SCSS',
+    ],
+    category: 'Extensão para Chrome',
     context: 'Projeto independente',
+    image: wppDiscretoLogo,
+    imageWidth: 128,
+    imageHeight: 128,
+    summary:
+      'Criei uma extensão para o WhatsApp Web que permite desfocar conversas e mídias e exibir apelidos de grupos e contatos apenas no navegador do usuário.',
+    technologies: [
+      'TypeScript',
+      'Chrome Extensions / Manifest V3',
+      'SCSS',
+      'esbuild',
+      'Jest',
+    ],
+    highlights: [
+      'Desfoque das prévias na lista lateral e da conversa aberta, com controles de intensidade e de área legível.',
+      'Seleção de fotos, vídeos e figurinhas para desfocar, com controle separado do texto da conversa.',
+      'Busca nas conversas carregadas na lista lateral para cadastrar, editar e remover apelidos locais.',
+      'Interface em português e inglês, com temas claro, escuro ou automático e tamanho de texto ajustável.',
+      'Preferências e apelidos salvos no navegador. A extensão não armazena o conteúdo das conversas nem o envia a servidores externos.',
+    ],
+    note: 'O desfoque altera apenas a exibição: não criptografa o conteúdo nem impede acesso técnico à página. Projeto independente, sem vínculo oficial com WhatsApp ou Meta.',
+    repositoryUrl: 'https://github.com/RodrigoVieira06/wpp-discreto',
+  },
+  {
+    name: 'LIPCAT',
+    productionUrl: 'https://www.lipcat.com.br/',
+    primaryTechnologies: ['React', 'Next.js', 'TypeScript'],
+    category: 'Desenvolvimento web',
+    technologies: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Material Design',
+      'i18n',
+    ],
+    context: 'Projeto freelance',
     image: lipcatLogo,
     imageWidth: 200,
     imageHeight: 200,
     summary:
-      'Desenvolvimento para o LIPCAT/UFRJ de uma aplicação web composta por landing page e sistema interno integrado a APIs.',
+      'Desenvolvi a página de apresentação e as interfaces de um sistema interno para o LIPCAT, laboratório de análises da UFRJ, com integração a APIs.',
     highlights: [
-      'React, Next.js e TypeScript',
-      'Interfaces responsivas com Tailwind CSS e Material Design',
-      'Internacionalização com i18n',
-      'Definição de layouts para fluxos claros e consistentes',
+      'Construí as interfaces com React, Next.js e TypeScript.',
+      'Implementei layouts responsivos com Tailwind CSS e Material Design.',
+      'Adicionei suporte a múltiplos idiomas com i18n.',
+      'Defini os layouts da página de apresentação e do sistema interno.',
     ],
+  },
+  {
+    name: 'Meu Dinheiro',
+    primaryTechnologies: ['Flutter', 'Dart', 'Cloud Firestore'],
+    category: 'Aplicativo de finanças pessoais',
+    context: 'TCC / 2022',
+    image: meuDinheiroLogo,
+    imageWidth: 393,
+    imageHeight: 357,
+    summary:
+      'Desenvolvi um aplicativo em Flutter para registrar receitas e despesas, organizar cartões e acompanhar o saldo e o balanço mensal.',
+    technologies: [
+      'Flutter',
+      'Dart',
+      'Firebase Authentication',
+      'Cloud Firestore',
+      'Flutter Modular',
+      'Flutter Triple',
+      'FL Chart',
+    ],
+    repositoryUrl:
+      'https://github.com/RodrigoVieira06/projeto-controle-financeiro',
+    highlights: [
+      'Cadastro de receitas e despesas com categorias e formas de pagamento.',
+      'Organização de cartões de crédito e débito e consulta das movimentações por mês e ano.',
+      'Painel com saldo, médias mensais e gráfico das movimentações ao longo do ano.',
+      'Gráficos de distribuição das receitas e despesas por categoria e dos gastos por cartão.',
+    ],
+    caseStudy: {
+      background:
+        'Criei o Meu Dinheiro como TCC de Análise e Desenvolvimento de Sistemas na FAETERJ-Rio, em 2022. Usei como referência uma planilha que eu mantinha para organizar minhas finanças. O aplicativo reúne esses registros em resumos mensais e gráficos.',
+      availability: 'Código público · Sem versão em produção',
+      decisions: [
+        {
+          title: 'Módulos e estados',
+          description:
+            'Organizei as rotas por funcionalidade com Flutter Modular e usei Flutter Triple para tratar carregamento, dados e erros nas telas.',
+        },
+        {
+          title: 'Autenticação e dados',
+          description:
+            'Usei Firebase Authentication para as contas e Cloud Firestore para armazenar movimentações, categorias e cartões associados ao perfil do usuário.',
+        },
+      ],
+      codeLinks: [
+        {
+          label: 'Rotas e módulos',
+          description:
+            'Rotas de login, painel, movimentações, categorias, cartões e gráficos.',
+          url: 'https://github.com/RodrigoVieira06/projeto-controle-financeiro/blob/master/lib/core/module/app_module.dart',
+        },
+        {
+          label: 'Cálculos do painel',
+          description:
+            'Cálculo do saldo e das médias mensais na store da visão geral.',
+          url: 'https://github.com/RodrigoVieira06/projeto-controle-financeiro/blob/master/lib/screens/home/stores/visaogeral_store.dart',
+        },
+        {
+          label: 'Persistência de movimentações',
+          description:
+            'Leitura e gravação de receitas e despesas no Firestore.',
+          url: 'https://github.com/RodrigoVieira06/projeto-controle-financeiro/blob/master/lib/services/movimentacoes_service.dart',
+        },
+      ],
+    },
   },
 ]
 
 export const education: Education[] = [
   {
     institution: 'FAETERJ-Rio',
-    course: 'Tecnologia em Análise e Desenvolvimento de Sistemas',
+    course: 'Graduação em Análise e Desenvolvimento de Sistemas',
     period: 'ago. 2017 — dez. 2022',
     image: faeterjLogo,
     imageWidth: 180,

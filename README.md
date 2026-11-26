@@ -1,5 +1,7 @@
 # Portfólio - Rodrigo Vieira Lima
 
+[![Quality](https://github.com/RodrigoVieira06/new-portfolio/actions/workflows/quality.yml/badge.svg)](https://github.com/RodrigoVieira06/new-portfolio/actions/workflows/quality.yml)
+
 Portfólio pessoal de Rodrigo Vieira Lima, Desenvolvedor Frontend Sênior. A página apresenta seu perfil, trabalhos, trajetória profissional, formação e competências de forma clara, responsiva e fácil de evoluir.
 
 ## Stack
@@ -79,3 +81,5 @@ O formulário abre o cliente de e-mail do visitante para `rodrigovlima06@gmail.c
 ## Contribuição
 
 Use Commits Convencionais, por exemplo: `feat(contact): validate email field`. O pre-commit executa lint, testes e validação de SEO. Consulte [o guia de desenvolvimento](AGENTS.md) antes de adicionar novas seções.
+
+Pull requests e pushes para `master` executam o workflow `Quality`, com instalação por lockfile congelado, lint, testes, SEO check e build. Proteja a `master` exigindo o check `quality` antes do merge e selecione esse mesmo GitHub Action em **Vercel → Project Settings → Environments → Production → Deployment Checks** para que o domínio de produção só seja atualizado após a pipeline passar.

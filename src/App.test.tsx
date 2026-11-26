@@ -66,16 +66,28 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(screen.getAllByText('Desenvolvedor Frontend Sênior')).toHaveLength(2)
     expect(
-      screen.getByRole('heading', { name: /perfil profissional/i }),
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      'Sobre mim',
+      'Experiência profissional',
+      'Projetos',
+      'Formação acadêmica',
+      'Contato',
+    ])
+    expect(screen.queryByText(/^0[1-5] \/ /)).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /sobre mim/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: /trajetória profissional/i }),
+      screen.getByRole('heading', { name: /experiência profissional/i }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: /formação acadêmica/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: /vamos conversar/i }),
+      screen.getByRole('heading', { name: /^contato$/i }),
     ).toBeInTheDocument()
   })
 
@@ -86,7 +98,7 @@ describe('App', () => {
     expect(screen.queryByText(/CLT/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/disponível para/i)).not.toBeInTheDocument()
     expect(
-      screen.getByText(/para conversar sobre meu trabalho, minha trajetória/i),
+      screen.getByText(/Fale comigo por e-mail ou telefone/i),
     ).toBeVisible()
   })
 

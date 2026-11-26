@@ -1,6 +1,8 @@
-import { GitFork, Mail, Phone, Send } from 'lucide-react'
+import { Mail, Phone, Send } from 'lucide-react'
+import { profile } from '../data/portfolio'
 import { useContactForm } from '../hooks/useContactForm'
 import { SectionHeading } from './SectionHeading'
+import { BrandIcon } from './ui/brand-icon'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Textarea } from './ui/textarea'
@@ -13,12 +15,12 @@ export function Contact() {
   } = useContactForm()
   return (
     <section className="section contact" id="contato">
-      <SectionHeading eyebrow="05 / CONTATO" title="Vamos conversar" />
+      <SectionHeading title="Contato" />
       <div className="contact__layout">
         <div className="text-backdrop">
           <p className="lead">
-            Para conversar sobre meu trabalho, minha trajetória e
-            desenvolvimento frontend, use o formulário ou o e-mail abaixo.
+            Fale comigo por e-mail ou telefone. No GitHub, você encontra o
+            código dos meus projetos públicos.
           </p>
           <div className="contact__links">
             <a href="mailto:rodrigovlima06@gmail.com">
@@ -27,12 +29,11 @@ export function Contact() {
             <a href="tel:+5521990012455">
               <Phone size={19} /> (21) 99001-2455
             </a>
-            <a
-              href="https://github.com/RodrigoVieira06"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GitFork size={19} /> github.com/RodrigoVieira06
+            <a href={profile.links.github} target="_blank" rel="noreferrer">
+              <BrandIcon name="github" /> github.com/RodrigoVieira06
+            </a>
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
+              <BrandIcon name="linkedin" /> linkedin.com/in/rodrigovieira12
             </a>
           </div>
         </div>
@@ -43,7 +44,7 @@ export function Contact() {
               {...register('name')}
               id="contact-name"
               aria-invalid={!!errors.name}
-              placeholder="Como posso te chamar?"
+              placeholder="Nome e sobrenome"
             />
           </label>
           {errors.name && <p className="field-error">{errors.name.message}</p>}
@@ -53,7 +54,7 @@ export function Contact() {
               {...register('email')}
               id="contact-email"
               aria-invalid={!!errors.email}
-              placeholder="voce@empresa.com"
+              placeholder="voce@exemplo.com"
             />
           </label>
           {errors.email && (
@@ -65,19 +66,24 @@ export function Contact() {
               {...register('message')}
               id="contact-message"
               aria-invalid={!!errors.message}
-              placeholder="Me conte sobre o desafio..."
+              placeholder="Escreva sua mensagem."
               rows={4}
             />
           </label>
           {errors.message && (
             <p className="field-error">{errors.message.message}</p>
           )}
+          <p className="contact__form-note text-backdrop">
+            O formulário prepara um e-mail no seu aplicativo. Você revisa a
+            mensagem antes de enviar.
+          </p>
           <Button type="submit">
-            Enviar mensagem <Send size={17} />
+            Preparar e-mail <Send size={17} />
           </Button>
           {sent && (
             <p className="success-message" role="status">
-              Seu cliente de e-mail foi aberto. Até breve!
+              Conclua o envio no seu aplicativo de e-mail. Se ele não abrir,
+              escreva para rodrigovlima06@gmail.com.
             </p>
           )}
         </form>

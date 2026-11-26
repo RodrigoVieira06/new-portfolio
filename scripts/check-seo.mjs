@@ -41,6 +41,28 @@ if (missingContent.length > 0) {
   throw new Error(`SEO incompleto em index.html: ${missingContent.join(', ')}`)
 }
 
+const metaTags = indexHtml.match(/<meta\b[^>]*>/g) ?? []
+const getMetaContent = (name) => {
+  const tag = metaTags.find(
+    (tag) =>
+      tag.includes(`name="${name}"`) || tag.includes(`property="${name}"`),
+  )
+  return tag?.match(/content="([^"]*)"/)?.[1]?.trim()
+}
+
+for (const name of ['description', 'og:description', 'twitter:description']) {
+  if (!getMetaContent(name)) {
+    throw new Error(`Descrição ausente ou vazia: ${name}.`)
+  }
+}
+if (
+  getMetaContent('og:description') !== getMetaContent('twitter:description')
+) {
+  throw new Error(
+    'As descrições de compartilhamento devem apresentar o mesmo perfil.',
+  )
+}
+
 if (indexHtml.includes('noindex')) {
   throw new Error('index.html bloqueia a indexação da página pública.')
 }

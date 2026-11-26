@@ -13,10 +13,10 @@ App
 ├── Header              navegação por âncoras, fixa, e alternância de tema
 ├── Hero                apresentação progressiva, CTAs e retrato pessoal
 ├── About               narrativa e habilidades
-├── Experience          cards com expansão coordenada dentro da faixa
+├── Experience          cards com expansão coordenada dentro da faixa (ExpandableCard)
 │   └── CardCarousel    grade animada de até três cards, sem ciclo
-├── Portfolio           carrossel de projetos independentes
-│   └── Carousel
+├── Portfolio           carrossel de projetos
+│   └── CardCarousel + ExpandableCard
 ├── Education           formação acadêmica confirmada
 └── Contact             formulário validado e mailto seguro
     └── useContactForm  schema Zod + React Hook Form
@@ -24,8 +24,13 @@ App
 
 Fora da árvore React, `index.html` concentra os metadados de descoberta e o JSON-LD, enquanto `public/robots.txt` e `public/sitemap.xml` publicam as diretivas de rastreamento. `scripts/check-seo.mjs` impede divergências entre esses arquivos e a origem canônica.
 
+`.github/workflows/quality.yml` representa a barreira de qualidade remota. O workflow publica o check `quality` para pull requests e pushes em `master`; a proteção da branch impede merges inválidos e o Deployment Check correspondente na Vercel impede a promoção automática de uma build antes da conclusão da CI.
+
 ## Decisões
 
+- `SectionHeading` apresenta um único título por seção, sem numeração ou rótulo adicional, com descrição opcional.
+
+- `profile` em `src/data/portfolio.ts` concentra cargo, apresentação e biografia usados por Hero e About. A redação usa ações em primeira pessoa e informações confirmadas nos currículos; datas e cargos permanecem iguais.
 - `src/data/portfolio.ts` é a fonte única para experiências, progressão de cargos, projetos, formação e skills. Os currículos em `docs/personal/` são referências documentais complementares; alterar os dados tipados antes de alterar a visualização.
 - As seções compõem a página e não devem acessar APIs diretamente.
 - `src/components/ui` concentra primitivos no padrão shadcn: composição, variantes CVA e `cn`.
@@ -39,8 +44,16 @@ Fora da árvore React, `index.html` concentra os metadados de descoberta e o JSO
 - `ParticleBackground` é decorativo, usa `aria-hidden`, não responde ao cursor e respeita `prefers-reduced-motion`.
 - A classe global `text-backdrop` é aplicada aos blocos textuais para desfocar as partículas abaixo deles e preservar a leitura.
 - A grade de habilidades recebe `iconUrl` dos dados profissionais e renderiza logotipos decorativos, com o nome da tecnologia preservado no conteúdo.
-- `CardCarousel` é um componente reutilizável que mantém o início da janela visível, exibe até três cards no desktop, dois em telas intermediárias e um no mobile. Quando recebe um índice expandido, redistribui suas colunas para ampliar o item ativo e reduzir os demais com uma transição de grade. As setas e o teclado movem a janela em uma posição, recolhem a expansão atual, respeitam os limites e não criam ciclo; o rodapé informa intervalo e progresso.
-- `Experience` usa cards resumidos clicáveis e mantém o índice da empresa expandida. A seleção insere contexto, atuações e, quando existente, `previousRoles` dentro do próprio card; clicar novamente o recolhe. Os cards vizinhos preservam logo e empresa em uma apresentação reduzida, permanecendo selecionáveis. `Portfolio` conserva o `Carousel` de peça única e usa `src/assets/projects/`, mantendo LIPCAT fora do histórico empresarial. `Education` usa `src/assets/education/` para FAETERJ-Rio e IFRJ.
+- Durante a expansão, `CardCarousel` mostra o card ativo e somente seus vizinhos imediatos, sem setas, inclusive no mobile. Selecionar um vizinho mantém a expansão e atualiza a janela. O teclado percorre os cards, transfere o foco ao selecionado e respeita os limites. No mobile, os vizinhos usam faixas estreitas com logo e nome; o conteúdo ativo permanece em coluna única.
+- `CardCarousel` é um componente reutilizável que mantém o início da janela visível, exibe até três cards no desktop, dois em telas intermediárias e um no mobile. Quando recebe um índice expandido, redistribui suas colunas para ampliar o item ativo e reduzir os demais com uma transição de grade. No estado recolhido, as setas e o teclado movem a janela em uma posição, respeitam os limites e não criam ciclo; o rodapé informa intervalo e progresso.
+- `Experience` usa cards resumidos clicáveis e mantém o índice da empresa expandida. A seleção insere contexto, atuações e, quando existente, `previousRoles` dentro do próprio card; clicar novamente o recolhe. Os cards vizinhos preservam logo e empresa em uma apresentação reduzida, permanecendo selecionáveis. `Portfolio` compartilha `CardCarousel` e `ExpandableCard` com a experiência e usa `src/assets/projects/`, mantendo LIPCAT e Wpp Discreto fora do histórico empresarial. `Education` usa `src/assets/education/` para FAETERJ-Rio e IFRJ.
+- Os cards não exibem índices visuais, inclusive na formação; o carrossel preserva a contagem acessível e o indicador de intervalo. As setas usam um deslocamento de 2px no ícone com desaceleração suave, sem escala ou animação contínua.
+- Os cards agrupam logo, nome e função/tipo em um cabeçalho compacto. O contexto da experiência fica visível no resumo e passa para os detalhes ao expandir, sem duplicação. As tecnologias principais ficam abaixo do resumo e os acessos externos compartilham o rodapé com a indicação de expansão. Links mantêm nomes acessíveis completos e área de toque de pelo menos 44px.
+- `ExpandableCard` em `src/components/ui/expandable-card.tsx` compartilha a estrutura, os estados de expansão e a ação acessível entre experiências e projetos. Cada seção mantém sua seleção; navegar recolhe os detalhes. Projetos exibem resumo sem interação, tecnologias e recursos na expansão e link opcional para repositório acima da área clicável do card.
+- `PrimaryTechnologies`, em `src/components/ui/primary-technologies.tsx`, mostra três tecnologias principais de cada projeto ou experiência no resumo, entre a identificação e a descrição. A seleção explícita fica em `primaryTechnologies` (nos projetos, como subconjunto de `technologies`), em `src/data/portfolio.ts`. O campo opcional `technologyLabels` permite abreviar rótulos na apresentação (por exemplo, Manifest V3), preservando o nome completo no título e no nome acessível do item. O slot opcional `summaryContent` de `ExpandableCard` insere essa faixa nos projetos e nas experiências. Os detalhes mostram as tecnologias complementares, sem repetir a seleção principal; cards minimizados preservam logo, nome e ação.
+- `ProjectCaseStudy` apresenta o estudo do Meu Dinheiro, com origem no TCC, decisões técnicas, recursos e links para arquivos públicos. O campo opcional `caseStudy` de `Project` ativa essa apresentação apenas nesse aplicativo. `ExpandableCard` recebe ações opcionais para manter o acesso ao repositório visível com o card recolhido; a classe `project-study-card` limita os ajustes de logo e layout ao TCC. Fontes e limites estão em `docs/projects/meu-dinheiro.md`.
+- O campo opcional `productionUrl` de `Project` fornece um link para o site publicado. O LIPCAT usa `https://www.lipcat.com.br/`, sem link para código. O Wpp Discreto usa `https://wpp-discreto.vercel.app/`, mantendo o repositório nos detalhes. Ambos oferecem acesso ao site antes e depois da expansão.
+- O Wpp Discreto usa dados e ícone confirmados no projeto da extensão: desfoque visual, apelidos locais, temas e idiomas. Não se presume publicação na Chrome Web Store.
 - O formulário usa `mailto:`. Não inventar endpoint. Se houver backend, trocar a implementação de `onSubmit` no hook e manter o schema e os testes.
 - A origem canônica é `https://rodrigovieira.vercel.app/`. O HTML publica metadados descritivos, Open Graph, Twitter Card e um JSON-LD `Person` formado somente por dados profissionais confirmados. `public/` contém o favicon atual, usado também nos metadados sociais, além de `robots.txt` e sitemap.
 - Fontes externas usam conexões antecipadas no documento. O retrato do Hero tem prioridade alta; imagens abaixo da dobra declaram dimensões, decodificação assíncrona e carregamento adiado para reduzir disputa de rede e deslocamento de layout.
@@ -58,9 +71,12 @@ Fora da árvore React, `index.html` concentra os metadados de descoberta e o JSO
 - Jest e Testing Library cobrem o conteúdo estrutural, posicionamento profissional, alternância de tema, limites da navegação dos carrosséis, expansão das experiências, progressão de carreira, formação e validação do formulário.
 - Biome faz lint, formatação e organização de imports. `scripts/check-seo.mjs` valida os metadados essenciais, a origem canônica, os arquivos de descoberta e os ativos públicos.
 - Lefthook executa lint, testes e validação de SEO no pre-commit. `make check` reúne lint, testes, build e a mesma validação de SEO.
+- O GitHub Actions usa `pnpm/setup`, Node.js 22, pnpm 11.20.0, cache e `pnpm install --frozen-lockfile`. Em seguida executa lint, testes, SEO check e build no job único `quality`, cujo nome deve permanecer estável para as proteções externas.
 - Consulte `AGENTS.md` e `docs/REQUIREMENTS.md` para as regras completas de evolução.
 
 ## Limites
 
 - Não há backend, analytics, CMS ou armazenamento de formulário.
 - O Hero usa a foto local em `src/assets/personal/personalPhoto.jpg`, apresentada em um `img` com `alt="Rodrigo Vieira Lima"` e dimensões responsivas.
+
+- `BrandIcon` usa os SVGs oficiais do Bootstrap Icons em `src/assets/social/`, com a licença MIT preservada. Os ícones são decorativos e usam os mesmos paths dos arquivos-fonte e herdam a cor dos links por `currentColor`. `profile.links` centraliza LinkedIn e GitHub.

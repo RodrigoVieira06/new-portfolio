@@ -52,7 +52,7 @@ export function App() {
       {!isOpening && (
         <footer className="text-backdrop">
           <span>© {new Date().getFullYear()} Rodrigo Vieira Lima</span>
-          <span>Desenvolvido com React e TypeScript.</span>
+          <span>React · TypeScript · SCSS</span>
         </footer>
       )}
     </div>

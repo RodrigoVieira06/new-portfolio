@@ -26,6 +26,7 @@ Antes de alterar o projeto, leia nesta ordem:
 4. `src/data/portfolio.ts` quando a mudança tocar conteúdo profissional
 5. `package.json`, `Makefile`, `biome.json`, `jest.config.cjs` e `lefthook.yml` quando a mudança tocar qualidade, scripts ou dependências
 6. `index.html`, `public/robots.txt`, `public/sitemap.xml` e `scripts/check-seo.mjs` quando a mudança tocar conteúdo indexável, domínio, metadados ou descoberta
+7. `.github/workflows/quality.yml` quando a mudança tocar CI, proteção de branch ou deploy
 
 ## Objetivo
 
@@ -74,7 +75,9 @@ O site apresenta quem Rodrigo é profissionalmente, sua trajetória e os trabalh
 2. Rode `make check`, incluindo a validação de SEO, antes de concluir.
 3. Se o comando via pnpm não estiver disponível no ambiente, rode os binários locais equivalentes para Biome, TypeScript, Jest e Vite e informe isso.
 4. Mantenha o pre-commit funcional: ele executa `pnpm lint`, `pnpm test` e `pnpm seo:check`.
-5. Não entregue mudanças com lint, testes, build ou `git diff --check` falhando.
+5. Mantenha o workflow `Quality` funcional em pull requests e pushes para `master`, com o job estável `quality`, instalação por lockfile congelado, lint, testes, SEO check e build.
+6. Trate `quality` como check obrigatório da `master` no GitHub e como Deployment Check da Vercel; não presuma que o autodeploy aguarda a CI sem essas configurações externas.
+7. Não entregue mudanças com lint, testes, build ou `git diff --check` falhando.
 
 ## Documentação
 

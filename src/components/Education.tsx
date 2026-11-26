@@ -5,12 +5,11 @@ export function Education() {
   return (
     <section className="section education" id="formacao">
       <SectionHeading
-        eyebrow="04 / FORMAÇÃO"
         title="Formação acadêmica"
-        description="A base acadêmica que acompanha minha trajetória em tecnologia."
+        description="Graduação em Análise e Desenvolvimento de Sistemas pela FAETERJ-Rio e formação técnica pelo IFRJ."
       />
       <div className="education__grid">
-        {education.map((item, index) => (
+        {education.map((item) => (
           <article className="education-card" key={item.institution}>
             <div className="education-card__logo">
               <img
@@ -23,7 +22,6 @@ export function Education() {
               />
             </div>
             <div className="education-card__content text-backdrop">
-              <span>0{index + 1}</span>
               <h3>{item.institution}</h3>
               <p>{item.course}</p>
               {item.period && <time>{item.period}</time>}

@@ -1,45 +1,129 @@
+import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
 import { projects } from '../data/portfolio'
-import { Carousel } from './Carousel'
+import { ProjectCaseStudy } from './ProjectCaseStudy'
 import { SectionHeading } from './SectionHeading'
+import { BrandIcon } from './ui/brand-icon'
+import { CardCarousel } from './ui/card-carousel'
+import { ExpandableCard } from './ui/expandable-card'
+import { PrimaryTechnologies } from './ui/primary-technologies'
 
 export function Portfolio() {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   return (
     <section className="section work" id="portfolio">
       <SectionHeading
-        eyebrow="03 / PROJETOS"
-        title="Projetos selecionados"
-        description="Trabalhos desenvolvidos fora da trajetória em empresas, apresentados pelo contexto e pelas decisões técnicas."
+        title="Projetos"
+        description="Aplicações que desenvolvi em projetos freelance, pessoais e acadêmicos."
       />
-      <Carousel
-        label="Projetos selecionados"
+      <CardCarousel
+        label="Projetos"
         itemLabels={projects.map(({ name }) => name)}
+        expandedIndex={selectedIndex}
+        onSelect={setSelectedIndex}
+        onNavigate={() => setSelectedIndex(null)}
       >
-        {projects.map((project) => (
-          <article className="project-card" key={project.name}>
-            <div className="project-card__visual">
-              <img
-                src={project.image}
-                alt={`Logo do projeto ${project.name}`}
-                width={project.imageWidth}
-                height={project.imageHeight}
-                loading="lazy"
-                decoding="async"
+        {projects.map((project, index) => (
+          <ExpandableCard
+            key={project.name}
+            className={`project-summary-card${project.caseStudy ? ' project-study-card' : ''}`}
+            summaryContent={
+              <PrimaryTechnologies
+                technologies={project.primaryTechnologies}
+                technologyLabels={project.technologyLabels}
+                label={`Tecnologias principais do projeto ${project.name}`}
               />
-              <span>{project.context}</span>
-            </div>
-            <div className="project-card__content text-backdrop">
-              <p>Projeto / Desenvolvimento web</p>
-              <h3>{project.name}</h3>
-              <p className="project-card__summary">{project.summary}</p>
-              <ul>
-                {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
+            }
+            actions={
+              project.productionUrl ? (
+                <div className="project-access">
+                  <span>Site em produção</span>
+                  <a
+                    className="project-repository"
+                    aria-label={`Acessar site do ${project.name}`}
+                    href={project.productionUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Acessar site <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              ) : project.caseStudy && project.repositoryUrl ? (
+                <div className="project-access">
+                  <span>{project.caseStudy.availability}</span>
+                  <a
+                    className="project-repository"
+                    aria-label="Ver código no GitHub"
+                    href={project.repositoryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Ver código <BrandIcon name="github" size={15} />
+                  </a>
+                </div>
+              ) : undefined
+            }
+            id={`project-${index}`}
+            title={project.name}
+            subtitle={project.category}
+            meta={project.context}
+            image={project.image}
+            imageAlt={`Logo do projeto ${project.name}`}
+            imageWidth={project.imageWidth}
+            imageHeight={project.imageHeight}
+            introduction={project.summary}
+            expanded={selectedIndex === index}
+            minimized={selectedIndex !== null && selectedIndex !== index}
+            actionLabel={`do projeto ${project.name}`}
+            onToggle={() =>
+              setSelectedIndex((current) => (current === index ? null : index))
+            }
+          >
+            {project.caseStudy ? (
+              <ProjectCaseStudy project={project} />
+            ) : (
+              <>
+                <div className="experience-summary-card__context">
+                  <h4 className="experience-summary-card__label">
+                    Outras tecnologias
+                  </h4>
+                  <ul className="project-technologies">
+                    {project.technologies
+                      .filter(
+                        (technology) =>
+                          !project.primaryTechnologies.includes(technology),
+                      )
+                      .map((technology) => (
+                        <li key={technology}>{technology}</li>
+                      ))}
+                  </ul>
+                  {project.note && <p>{project.note}</p>}
+                  {project.repositoryUrl && (
+                    <a
+                      className="project-repository"
+                      href={project.repositoryUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <BrandIcon name="github" size={16} /> Ver código no GitHub
+                    </a>
+                  )}
+                </div>
+                <div className="experience-summary-card__activities">
+                  <h4 className="experience-summary-card__label">
+                    O que desenvolvi
+                  </h4>
+                  <ul>
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
+          </ExpandableCard>
         ))}
-      </Carousel>
+      </CardCarousel>
     </section>
   )
 }

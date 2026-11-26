@@ -1,7 +1,9 @@
-import { ArrowDownRight, GitFork, Link } from 'lucide-react'
+import { ArrowDownRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import personalPhoto from '../assets/personal/personalPhoto.jpg'
+import { profile } from '../data/portfolio'
 import type { OpeningStage } from '../hooks/useOpeningSequence'
+import { BrandIcon } from './ui/brand-icon'
 import { Button } from './ui/button'
 
 type HeroProps = {
@@ -47,28 +49,20 @@ export function Hero({ openingStage }: HeroProps) {
           </h1>
           {showDescription && (
             <div className="hero__description">
-              <p className="hero__role">Desenvolvedor Frontend Sênior</p>
-              <p className="hero__intro">
-                Atuo na construção e evolução de aplicações web com React,
-                TypeScript, arquitetura de microfrontends, integração com APIs e
-                desenvolvimento de BFFs.
-              </p>
+              <p className="hero__role">{profile.role}</p>
+              <p className="hero__intro">{profile.introduction}</p>
             </div>
           )}
           {isComplete && (
             <div className="hero__actions">
               <Button asChild>
                 <a href="#experiencia">
-                  Ver experiência profissional <ArrowDownRight size={18} />
+                  Ver trajetória <ArrowDownRight size={18} />
                 </a>
               </Button>
               <Button asChild variant="ghost">
-                <a
-                  href="https://github.com/RodrigoVieira06"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <GitFork size={18} /> GitHub
+                <a href={profile.links.github} target="_blank" rel="noreferrer">
+                  <BrandIcon name="github" size={18} /> GitHub
                 </a>
               </Button>
             </div>
@@ -93,12 +87,12 @@ export function Hero({ openingStage }: HeroProps) {
           <div className="hero__orbit orbit--two" />
           {isComplete && (
             <a
-              href="https://linkedin.com/in/rodrigovieira12"
+              href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
               className="hero__social"
             >
-              <Link size={18} /> LinkedIn
+              <BrandIcon name="linkedin" size={18} /> LinkedIn
             </a>
           )}
         </div>

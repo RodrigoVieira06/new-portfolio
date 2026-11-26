@@ -4,6 +4,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
   useEffect,
+  useRef,
   useState,
 } from 'react'
 
@@ -14,6 +15,7 @@ type CardCarouselProps = {
   maxVisible?: number
   expandedIndex?: number | null
   onNavigate?: () => void
+  onSelect?: (index: number) => void
 }
 
 const getVisibleCount = (maxVisible: number) => {
@@ -32,7 +34,10 @@ export function CardCarousel({
   maxVisible = 3,
   expandedIndex = null,
   onNavigate,
+  onSelect,
 }: CardCarouselProps) {
+  const rootRef = useRef<HTMLElement>(null)
+  const focusSelected = useRef(false)
   const [visibleCount, setVisibleCount] = useState(() =>
     getVisibleCount(maxVisible),
   )
@@ -40,7 +45,17 @@ export function CardCarousel({
   const maxStartIndex = Math.max(0, children.length - visibleCount)
   const hasPrevious = startIndex > 0
   const hasNext = startIndex < maxStartIndex
-  const visibleItems = children.slice(startIndex, startIndex + visibleCount)
+  const hasExpandedItem =
+    expandedIndex !== null &&
+    expandedIndex >= 0 &&
+    expandedIndex < children.length
+  const windowStart = hasExpandedItem
+    ? Math.max(0, expandedIndex - 1)
+    : startIndex
+  const windowEnd = hasExpandedItem
+    ? Math.min(children.length, expandedIndex + 2)
+    : startIndex + visibleCount
+  const visibleItems = children.slice(windowStart, windowEnd)
 
   useEffect(() => {
     if (!window.matchMedia) return
@@ -64,13 +79,23 @@ export function CardCarousel({
   }, [maxStartIndex])
 
   useEffect(() => {
-    const expandedItemIsVisible =
-      expandedIndex === null ||
-      (expandedIndex >= startIndex &&
-        expandedIndex < startIndex + visibleItems.length)
+    if (expandedIndex !== null) {
+      setStartIndex(
+        Math.min(
+          maxStartIndex,
+          Math.max(0, expandedIndex - Math.floor(visibleCount / 2)),
+        ),
+      )
+    }
+  }, [expandedIndex, maxStartIndex, visibleCount])
 
-    if (!expandedItemIsVisible) onNavigate?.()
-  }, [expandedIndex, onNavigate, startIndex, visibleItems.length])
+  useEffect(() => {
+    if (!focusSelected.current || expandedIndex === null) return
+    rootRef.current
+      ?.querySelectorAll<HTMLButtonElement>('.experience-summary-card__trigger')
+      [expandedIndex - windowStart]?.focus({ preventScroll: true })
+    focusSelected.current = false
+  }, [expandedIndex, windowStart])
 
   const showPrevious = () => {
     onNavigate?.()
@@ -82,6 +107,26 @@ export function CardCarousel({
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (
+      hasExpandedItem &&
+      onSelect &&
+      (event.target === event.currentTarget ||
+        (event.target instanceof HTMLButtonElement &&
+          event.target.classList.contains('experience-summary-card__trigger')))
+    ) {
+      const next =
+        event.key === 'ArrowLeft'
+          ? expandedIndex - 1
+          : event.key === 'ArrowRight'
+            ? expandedIndex + 1
+            : expandedIndex
+      if (next !== expandedIndex && next >= 0 && next < children.length) {
+        event.preventDefault()
+        focusSelected.current = true
+        onSelect(next)
+      }
+      return
+    }
     if (event.target !== event.currentTarget) return
 
     if (event.key === 'ArrowLeft' && hasPrevious) {
@@ -95,39 +140,36 @@ export function CardCarousel({
   }
 
   const expandedVisibleIndex =
-    expandedIndex === null ? -1 : expandedIndex - startIndex
-  const hasExpandedItem =
-    expandedVisibleIndex >= 0 && expandedVisibleIndex < visibleItems.length
+    expandedIndex === null ? -1 : expandedIndex - windowStart
   const trackStyle = {
     gridTemplateColumns: visibleItems
       .map((_, index) => {
         if (!hasExpandedItem) return 'minmax(0, 1fr)'
         return index === expandedVisibleIndex
           ? 'minmax(0, 2.35fr)'
-          : 'minmax(112px, .4fr)'
+          : 'minmax(var(--neighbor-width, 112px), .4fr)'
       })
       .join(' '),
   } as CSSProperties
   const progress = children.length
-    ? ((startIndex + visibleItems.length) / children.length) * 100
+    ? ((windowStart + visibleItems.length) / children.length) * 100
     : 0
 
   return (
     <section
-      className="card-carousel"
+      ref={rootRef}
+      className={`card-carousel${hasExpandedItem ? ' is-expanded' : ''}`}
       aria-label={label}
       aria-roledescription="carrossel"
-      tabIndex={children.length > visibleCount ? 0 : undefined}
+      tabIndex={
+        children.length > visibleCount || hasExpandedItem ? 0 : undefined
+      }
       onKeyDown={handleKeyDown}
     >
       <div className="card-carousel__viewport">
-        <div
-          className="card-carousel__track"
-          key={`${startIndex}-${visibleCount}`}
-          style={trackStyle}
-        >
+        <div className="card-carousel__track" style={trackStyle}>
           {visibleItems.map((child, visibleIndex) => {
-            const itemIndex = startIndex + visibleIndex
+            const itemIndex = windowStart + visibleIndex
             return (
               <fieldset
                 className="card-carousel__item"
@@ -143,7 +185,7 @@ export function CardCarousel({
         </div>
       </div>
 
-      {hasPrevious && (
+      {!hasExpandedItem && hasPrevious && (
         <button
           className="card-carousel__arrow card-carousel__arrow--previous"
           type="button"
@@ -153,7 +195,7 @@ export function CardCarousel({
           <ArrowLeft aria-hidden="true" size={21} />
         </button>
       )}
-      {hasNext && (
+      {!hasExpandedItem && hasNext && (
         <button
           className="card-carousel__arrow card-carousel__arrow--next"
           type="button"
@@ -165,12 +207,17 @@ export function CardCarousel({
       )}
 
       <div className="card-carousel__footer" aria-live="polite">
+        {hasExpandedItem && (
+          <span className="sr-only">
+            Detalhes de {itemLabels[expandedIndex]}
+          </span>
+        )}
         <span className="card-carousel__progress" aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
         </span>
         <span>
-          {String(startIndex + 1).padStart(2, '0')}—
-          {String(startIndex + visibleItems.length).padStart(2, '0')} /{' '}
+          {String(windowStart + 1).padStart(2, '0')}—
+          {String(windowStart + visibleItems.length).padStart(2, '0')} /{' '}
           {String(children.length).padStart(2, '0')}
         </span>
       </div>
