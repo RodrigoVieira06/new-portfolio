@@ -82,7 +82,7 @@
 
 .experience-summary-card__copy {
   h3 { margin: 0; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
-  p { margin: 5px 0 0; color: var(--accent); font-size: .875rem; line-height: 1.45; font-weight: 600; }
+  p { margin: 5px 0 0; color: var(--text-muted); font-size: .875rem; line-height: 1.45; font-weight: 600; }
 }
 
 .expandable-card__introduction { margin: 0 0 16px; color: var(--text-muted); font-size: 1rem; line-height: 1.55; }
@@ -259,7 +259,7 @@
     width: fit-content;
     min-height: 44px;
     padding-block: 10px;
-    color: var(--accent);
+    color: var(--text);
     font-weight: 700;
     cursor: pointer;
   }

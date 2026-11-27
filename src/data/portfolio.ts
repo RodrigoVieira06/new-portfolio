@@ -344,5 +344,5 @@ export const skills: Skill[] = [
 ].map(([name, category, icon]) => ({
   name,
   category,
-  iconUrl: icon ? `https://cdn.simpleicons.org/${icon}/0D625D` : undefined,
+  iconUrl: icon ? `https://cdn.simpleicons.org/${icon}` : undefined,
 }))

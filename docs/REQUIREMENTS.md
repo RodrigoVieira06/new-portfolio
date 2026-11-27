@@ -13,7 +13,7 @@ As informações profissionais são mantidas em `src/data/portfolio.ts` e inclue
 1. Exibir as seções Sobre mim, Experiência profissional, Projetos, Formação acadêmica e Contato em uma única página. Os cabeçalhos têm apenas um título, sem numeração ou rótulo duplicado.
 2. Manter header fixo com navegação por âncoras, compensação para o topo e menu mobile acessível por teclado.
 3. Oferecer temas claro e escuro; usar a preferência do sistema no primeiro acesso e permitir troca manual persistida.
-4. Exibir fundo decorativo de partículas desfocadas com movimento breve, sem interação por mouse e desativável para pessoas que preferem reduzir movimento.
+4. Exibir fundo decorativo de partículas desfocadas com deslocamento suave ao rolar a página. O fundo não captura eventos de ponteiro e fica estático com redução de movimento.
 5. Exibir formulário com validação de nome, e-mail e mensagem e abertura segura de `mailto:`; não enviar nem salvar dados.
 6. Exibir as experiências em um carrossel linear de cards resumidos com contexto e três tecnologias principais visíveis, com até três empresas visíveis no desktop, adaptação responsiva, setas apenas quando houver conteúdo no respectivo sentido e detalhes expansíveis dentro do card escolhido. Durante a expansão, o card ativo ganha espaço e exibe somente o vizinho imediato à esquerda e à direita, quando existirem. As setas são ocultadas e os vizinhos permanecem selecionáveis, sem ciclo. No mobile, os vizinhos ocupam a faixa anterior ao card expandido para liberar espaço para os detalhes. Os projetos usam o mesmo card expansível em carrossel próprio, com resumo e três tecnologias principais visíveis antes da expansão. As tecnologias complementares e os recursos ficam nos detalhes, sem repetir as principais. Cada mudança de seleção deve ter uma transição suave de posição, dimensões e conteúdo, sem bloquear cliques rápidos ou teclado e com alternativa imediata para redução de movimento. Nenhum carrossel avança automaticamente.
 7. Apresentar o LIPCAT como projeto freelance para um laboratório da UFRJ e o Wpp Discreto como projeto independente, sem inventar períodos ou vínculos empresariais. O LIPCAT deve oferecer acesso ao site em produção, sem divulgar código. O Wpp Discreto deve oferecer acesso ao site e manter o GitHub nos detalhes. No Wpp Discreto, informar os limites do desfoque visual e o armazenamento local de preferências e apelidos.
@@ -35,8 +35,8 @@ As informações profissionais são mantidas em `src/data/portfolio.ts` e inclue
 
 ## Direção visual
 
-- Usar branco, preto, verde e cinza da nova marca como base da interface.
-- Tokens da marca: verde vivo `#00ea90`, verde secundário `#0ca579`, cinza `#6b6b6b` e cinza-claro `#c1c1c1`, com variantes de contraste por tema.
+- Usar branco, cinza e grafite como base da interface. Manter o símbolo colorido original nos dois temas.
+- O símbolo contém verde vivo `#00ea90`, verde secundário `#0ca579`, cinza `#6b6b6b` e cinza-claro `#c1c1c1`. Usar variantes do verde nos títulos e destaques, botões principais, links, ícones de tecnologias e estados interativos. As partículas usam verde translúcido.
 - Manter a interface minimalista, responsiva, com foco visível e contraste adequado. Os cards não exibem numeração ordinal; datas e informações de paginação permanecem disponíveis. A seta do carrossel responde ao hover com deslocamento curto do ícone, sem aumento de escala, respeitando redução de movimento.
 - Partículas são decorativas: não podem dificultar leitura ou interação. Sob blocos de texto, devem receber desfoque adicional por uma superfície translúcida.
 - As habilidades usam logotipos decorativos de tecnologias confirmadas, mantendo seus nomes como texto acessível.

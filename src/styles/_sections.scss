@@ -33,8 +33,14 @@
   font-size: .875rem;
 }
 
-:root[data-theme='dark'] .skill-card img {
-  filter: brightness(0) saturate(100%) invert(78%) sepia(78%) saturate(1786%) hue-rotate(96deg) brightness(101%) contrast(101%);
+.skill-card__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background: var(--accent);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
 }
 
 .about__toolset { margin-top: 8px; }
@@ -47,7 +53,7 @@
   min-height: 44px;
   padding-block: 12px;
   list-style: none;
-  color: var(--accent);
+  color: var(--text);
   font-weight: 700;
   font-size: .9375rem;
 }

@@ -4,17 +4,20 @@
 @use 'sections';
 
 $theme-colors: (
-  --background: #f6f8f7,
+  --background: #f7f7f7,
   --surface: #fff,
-  --surface-muted: #edf2f0,
-  --text: #171a19,
-  --text-muted: #4a524e,
-  --text-subtle: #626b66,
-  --border: #d5deda,
-  --border-strong: #818d87,
-  --accent: #087a5b,
-  --portrait-shadow: #d4ddd9,
-  --particle-color: rgba(0, 234, 144, .32),
+  --surface-muted: #eee,
+  --text: #171717,
+  --text-muted: #4b4b4b,
+  --text-subtle: #626262,
+  --border: #dcdcdc,
+  --border-strong: #8a8a8a,
+  --accent: #087457,
+  --brand-heading: #087457,
+  --button-fill: #05684e,
+  --button-ink: #fff,
+  --portrait-shadow: #d9d9d9,
+  --particle-color: rgba(12, 165, 121, .34),
   --field-error: #a12f26,
 );
 
@@ -39,10 +42,6 @@ $theme-colors: (
     #{$token}: #{$initial-color};
   }
 
-  --accent-bright: #00ea90;
-  --accent-secondary: #0ca579;
-  --accent-tertiary: #6b6b6b;
-  --accent-ink: #101513;
   --page-width: 1180px;
   --gutter: clamp(20px, 4vw, 32px);
   --radius: 12px;
@@ -55,21 +54,20 @@ $theme-colors: (
 
 :root[data-theme='dark'] {
   --field-error: #ff9b90;
-  --background: #0f1312;
-  --surface: #171c1a;
-  --surface-muted: #202724;
-  --text: #f1f5f3;
-  --text-muted: #b0bbb7;
-  --text-subtle: #a4ada9;
-  --border: #29312e;
-  --border-strong: #707c76;
-  --accent: #00ea90;
-  --accent-bright: #00ea90;
-  --accent-secondary: #25c99a;
-  --accent-tertiary: #c1c1c1;
-  --accent-ink: #101513;
-  --portrait-shadow: #27312d;
-  --particle-color: rgba(0, 234, 144, .22);
+  --background: #151515;
+  --surface: #1e1e1e;
+  --surface-muted: #282828;
+  --text: #f5f5f5;
+  --text-muted: #c1c1c1;
+  --text-subtle: #a6a6a6;
+  --border: #363636;
+  --border-strong: #797979;
+  --accent: #0ca579;
+  --brand-heading: #4ac69b;
+  --button-fill: #0ca579;
+  --button-ink: #0e1713;
+  --portrait-shadow: #303030;
+  --particle-color: rgba(0, 234, 144, .29);
 }
 
 * { box-sizing: border-box; }

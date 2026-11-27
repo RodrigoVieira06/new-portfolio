@@ -1,47 +1,112 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, useEffect, useRef } from 'react'
 
-type Particle = {
-  size: string
-  x: string
-  y: string
-}
-
-const particles: Particle[] = [
-  { x: '8%', y: '14%', size: '9px' },
-  { x: '24%', y: '68%', size: '5px' },
-  { x: '42%', y: '28%', size: '12px' },
-  { x: '62%', y: '76%', size: '7px' },
-  { x: '81%', y: '19%', size: '6px' },
-  { x: '93%', y: '56%', size: '11px' },
-  { x: '16%', y: '42%', size: '4px' },
-  { x: '53%', y: '54%', size: '8px' },
-  { x: '72%', y: '8%', size: '5px' },
-  { x: '4%', y: '84%', size: '6px' },
-  { x: '31%', y: '7%', size: '4px' },
-  { x: '37%', y: '88%', size: '10px' },
-  { x: '57%', y: '12%', size: '5px' },
-  { x: '68%', y: '39%', size: '9px' },
-  { x: '88%', y: '82%', size: '4px' },
-  { x: '12%', y: '26%', size: '7px' },
-  { x: '47%', y: '67%', size: '6px' },
-  { x: '78%', y: '63%', size: '8px' },
-  { x: '98%', y: '34%', size: '5px' },
-  { x: '21%', y: '53%', size: '4px' },
-  { x: '59%', y: '91%', size: '7px' },
+const layers = [
+  {
+    name: 'far',
+    particles: [
+      [7, 17, 12],
+      [19, 35, 8],
+      [30, 12, 8],
+      [39, 62, 13],
+      [48, 85, 10],
+      [55, 24, 9],
+      [65, 12, 7],
+      [72, 70, 10],
+      [81, 43, 12],
+      [92, 23, 9],
+      [94, 79, 14],
+      [14, 90, 7],
+    ],
+  },
+  {
+    name: 'near',
+    particles: [
+      [11, 57, 15],
+      [33, 77, 12],
+      [38, 23, 17],
+      [68, 35, 10],
+      [83, 16, 16],
+      [90, 61, 14],
+      [59, 91, 12],
+    ],
+  },
 ]
 
 export function ParticleBackground() {
-  return (
-    <div className="particle-background" aria-hidden="true">
-      {particles.map((particle) => {
-        const style = {
-          '--particle-size': particle.size,
-          '--particle-x': particle.x,
-          '--particle-y': particle.y,
-        } as CSSProperties
+  const backgroundRef = useRef<HTMLDivElement>(null)
 
-        return <span className="particle" key={particle.x} style={style} />
-      })}
+  useEffect(() => {
+    const background = backgroundRef.current
+    if (!background) return
+
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    let frame: number | undefined
+
+    const paint = () => {
+      frame = undefined
+      const position = Math.max(0, window.scrollY) / window.innerHeight
+      background.style.setProperty(
+        '--particle-drift-x',
+        `${Math.sin(position * 1.25) * 17}px`,
+      )
+      background.style.setProperty(
+        '--particle-drift-y',
+        `${Math.sin(position * 0.9) * -54}px`,
+      )
+    }
+
+    const schedulePaint = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(paint)
+    }
+
+    const disconnect = () => {
+      window.removeEventListener('scroll', schedulePaint)
+      window.removeEventListener('resize', schedulePaint)
+      if (frame !== undefined) {
+        window.cancelAnimationFrame(frame)
+        frame = undefined
+      }
+    }
+
+    const syncMotion = () => {
+      if (motion?.matches) {
+        disconnect()
+        background.style.removeProperty('--particle-drift-x')
+        background.style.removeProperty('--particle-drift-y')
+      } else {
+        window.addEventListener('scroll', schedulePaint, { passive: true })
+        window.addEventListener('resize', schedulePaint)
+        schedulePaint()
+      }
+    }
+
+    syncMotion()
+    motion?.addEventListener?.('change', syncMotion)
+    return () => {
+      disconnect()
+      motion?.removeEventListener?.('change', syncMotion)
+    }
+  }, [])
+
+  return (
+    <div className="particle-background" ref={backgroundRef} aria-hidden="true">
+      {layers.map(({ name, particles }) => (
+        <div className={`particle-layer particle-layer--${name}`} key={name}>
+          {particles.map(([x, y, size]) => (
+            <span
+              className="particle"
+              key={x}
+              style={
+                {
+                  '--particle-x': `${x}%`,
+                  '--particle-y': `${y}%`,
+                  '--particle-size': `${size}px`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      ))}
     </div>
   )
 }

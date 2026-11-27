@@ -31,13 +31,10 @@ export function About() {
               .map(({ name, iconUrl }) => (
                 <li className="skill-card" key={name}>
                   {iconUrl && (
-                    <img
-                      src={iconUrl}
-                      alt=""
-                      width={22}
-                      height={22}
-                      loading="lazy"
-                      decoding="async"
+                    <span
+                      className="skill-card__icon"
+                      aria-hidden="true"
+                      style={{ maskImage: `url(${iconUrl})` }}
                     />
                   )}
                   <strong>{name}</strong>

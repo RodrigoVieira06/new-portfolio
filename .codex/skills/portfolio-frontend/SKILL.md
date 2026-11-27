@@ -50,11 +50,11 @@ O site apresenta quem Rodrigo é profissionalmente, sua trajetória e os trabalh
 - O header é fixo; mudanças nele devem preservar a compensação de âncora.
 - Temas usam `data-theme` no `html`, preferência do sistema no primeiro acesso e persistência em `localStorage` como `theme`.
 - A abertura inicial é controlada por `useOpeningSequence`: aguarde um segundo entre título, retrato, descrição e página completa, bloqueando a rolagem até o fim. Cada bloco revelado deve ter sua própria animação de entrada. Sempre pule a espera e o bloqueio se `prefers-reduced-motion` estiver ativo.
-- A paleta usa branco, preto e os tons da marca: verde vivo `#00ea90`, verde secundário `#0ca579` e cinzas `#6b6b6b` e `#c1c1c1`, com variantes de contraste por tema.
-- O header usa `src/assets/logo/logo-rv.png` no tema claro e `src/assets/logo/logo-rv-monochrome.png` no tema escuro. Ambos são PNGs transparentes com apenas o símbolo geométrico da marca.
+- A paleta usa branco, cinza e grafite nas superfícies. Use variantes do verde da marca nos títulos, botões principais, links, ícones de tecnologias, partículas e estados interativos.
+- O header usa `src/assets/logo/logo-rv.png` nos dois temas. A imagem é transparente e contém o símbolo geométrico colorido da marca.
 - Organize imagens locais por finalidade. `src/assets/brand/` preserva os arquivos-fonte da identidade, `src/assets/logo/` contém as variantes usadas pela interface e `src/assets/personal/` as fotos pessoais; ao chegar uma nova categoria, crie uma subpasta semântica em `src/assets/` e não deixe assets na raiz.
 - O retrato do Hero usa `src/assets/personal/personalPhoto.jpg` com `alt="Rodrigo Vieira Lima"`. Ele deve preencher o card sem gradiente ou texto, com recorte responsivo e orientação original. Pré-carregue e decodifique a foto antes de sua animação, declarando suas dimensões intrínsecas. Reserve a altura final do texto para evitar saltos entre os estágios. Visualmente, o retrato fica antes do texto sem alterar a ordem semântica; o LinkedIn é o único detalhe externo associado ao retrato e fica à esquerda do card.
-- O fundo é exclusivamente `ParticleBackground`: decorativo, sem eventos de ponteiro, com `aria-hidden` e compatível com `prefers-reduced-motion`.
+- O fundo é exclusivamente `ParticleBackground`: duas camadas decorativas que respondem à rolagem sem afetar o conteúdo. Use `aria-hidden`, sem eventos de ponteiro, e preserve o fundo estático em `prefers-reduced-motion`.
 - Tecnologias confirmadas podem usar logotipos decorativos do Simple Icons, mas o nome da tecnologia deve continuar visível em texto.
 - O formulário é `mailto:` validado; não adicione backend, analytics ou persistência sem solicitação explícita.
 

@@ -2,6 +2,8 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Header } from './Header'
 
+jest.mock('../assets/logo/logo-rv.png', () => 'logo-rv.png')
+
 let observerCallback: IntersectionObserverCallback
 
 class IntersectionObserverMock {
@@ -50,22 +52,20 @@ describe('Header', () => {
     )
   })
 
-  it('usa a variante da nova marca adequada ao tema', () => {
+  it('usa a mesma versão colorida da marca nos dois temas', () => {
     const { container, rerender } = render(
       <Header theme="light" onThemeToggle={jest.fn()} />,
     )
 
     const logo = container.querySelector('.brand__logo')
 
-    expect(logo).toHaveAttribute('src', 'test-file-stub')
-    expect(logo).toHaveAttribute('data-theme-variant', 'light')
+    expect(logo).toHaveAttribute('src', 'logo-rv.png')
     expect(logo).toHaveAttribute('width', '866')
     expect(logo).toHaveAttribute('height', '994')
 
     rerender(<Header theme="dark" onThemeToggle={jest.fn()} />)
 
-    expect(logo).toHaveAttribute('data-theme-variant', 'dark')
-    expect(logo).toHaveAttribute('src', 'test-file-stub')
+    expect(logo).toHaveAttribute('src', 'logo-rv.png')
   })
 
   it('mantém a marca decorativa dentro do link acessível', () => {

@@ -1,7 +1,6 @@
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo/logo-rv.png'
-import monochromeLogo from '../assets/logo/logo-rv-monochrome.png'
 import { Button } from './ui/button'
 
 const links = [
@@ -76,11 +75,10 @@ export function Header({ theme, onThemeToggle }: HeaderProps) {
         <a className="brand" href="#inicio" aria-label="Página inicial">
           <img
             className="brand__logo"
-            src={theme === 'dark' ? monochromeLogo : logo}
+            src={logo}
             alt=""
             width="866"
             height="994"
-            data-theme-variant={theme}
           />
         </a>
         <div className="header__actions">

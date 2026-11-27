@@ -43,14 +43,14 @@ App
 - O menu fica fixo no topo; preserve `scroll-padding-top` quando ajustar seu tamanho.
 - Há temas claro e escuro. A preferência inicial segue o sistema, pode ser alterada no header e é salva em `localStorage` como `theme`.
 - Na primeira visita, a página faz uma abertura de quatro segundos: título aos 1s, retrato aos 2s, função e descrição aos 3s e o restante da página aos 4s. Cada novo bloco deve ter transição suave própria. Enquanto ela ocorre, a rolagem fica bloqueada. Em visitas seguintes e com `prefers-reduced-motion`, renderize a página completa imediatamente, sem espera nem bloqueio.
-- O header usa o novo símbolo geométrico da marca: `src/assets/logo/logo-rv.png` no tema claro e `src/assets/logo/logo-rv-monochrome.png` no tema escuro. Ambos são PNGs transparentes, sem fundo ou texto sobreposto.
+- O header usa `src/assets/logo/logo-rv.png`, o símbolo geométrico colorido da marca, nos dois temas. O PNG é transparente e não traz texto.
 - `src/assets/brand/` preserva os arquivos-fonte entregues da identidade visual, `src/assets/logo/` concentra as variantes usadas pela interface e `src/assets/personal/` as fotos pessoais. Não deixe assets diretamente na raiz de `src/assets/`; novos tipos de imagem devem usar uma subpasta semântica própria quando forem adicionados.
 - Marcas de empresas ficam em `src/assets/experience/`, projetos em `src/assets/projects/` e instituições em `src/assets/education/`.
 - Os carrosséis de experiência e projetos devem ter controles acessíveis, navegação por teclado e não devem avançar automaticamente. A experiência usa até três cards simultâneos, navegação sem ciclo e detalhes expansíveis dentro do card ativo; ao expandir um card, as setas desaparecem e apenas os vizinhos imediatos permanecem reduzidos, com identificação e ação. No mobile, anterior e próximo ficam à esquerda e à direita numa faixa acima do card expandido, que ocupa toda a largura.
 - Mudanças de seleção nos carrosséis usam `useAnimatedCardSelection` e `runCardTransition`, com identificação estável por card para animar posição e conteúdo. Preserve a resposta a cliques rápidos e teclado, a alternativa sem View Transitions e a troca imediata com `prefers-reduced-motion`.
 - O retrato principal usa versões WebP responsivas de `src/assets/personal/personalPhoto.jpg`: no Hero, ele ocupa todo o card e é recortado por CSS, mantendo sua orientação original. Pré-carregue e decodifique a foto antes do fade de entrada, e informe suas dimensões intrínsecas para evitar saltos de layout. Visualmente, o card fica à esquerda do texto; preserve a ordem semântica do texto antes dele. Reserve a altura final do bloco de texto durante a abertura. Mantenha o `alt="Rodrigo Vieira Lima"` e não inclua texto sobre a foto; o link do LinkedIn permanece como detalhe externo, à esquerda do card.
-- O tema usa branco, preto e os tons da nova marca: verde vivo (`#00ea90`), verde secundário (`#0ca579`) e cinzas (`#6b6b6b` e `#c1c1c1`). Use variantes de contraste quando a cor for aplicada a texto ou foco.
-- O fundo contém apenas partículas desfocadas decorativas. Ele deve permanecer com `aria-hidden`, não capturar ponteiro e respeitar `prefers-reduced-motion`.
+- Use superfícies brancas, cinzas e grafite. Aplique variantes do verde da marca aos títulos, botões principais, links, ícones de tecnologias, foco e estados interativos. O fundo usa pontos verdes translúcidos.
+- O fundo contém partículas desfocadas em duas camadas. As camadas reagem à rolagem com deslocamento limitado, sem capturar o ponteiro ou mover o conteúdo. Use `aria-hidden` e deixe o fundo estático com `prefers-reduced-motion`.
 - Todo bloco textual exposto sobre o fundo deve usar a classe `text-backdrop`, que aplica desfoque adicional às partículas sem alterar seu conteúdo.
 - As tecnologias em destaque podem usar logotipos decorativos do Simple Icons. As demais ficam em uma lista expansível; mantenha o nome da tecnologia em texto e use apenas tecnologias confirmadas em `src/data/portfolio.ts`.
 - Mantenha semântica HTML, foco visível, contraste suficiente e comportamento responsivo a partir de 760px.
@@ -75,7 +75,7 @@ App
 ## Qualidade obrigatória
 
 - Atualize ou inclua testes ao alterar comportamento, conteúdo relevante ou fluxos de interface.
-- Use Jest e Testing Library. Os testes atuais cobrem áreas principais, alternância de tema, logo por tema, navegação ativa e validação do formulário.
+- Use Jest e Testing Library. Os testes atuais cobrem áreas principais, alternância de tema, logo colorida nos dois temas, navegação ativa e validação do formulário.
 - Antes de entregar, execute `make check` (lint, testes, build e validação de SEO). Se o wrapper do pnpm estiver indisponível, execute os binários locais equivalentes e informe o motivo.
 - O pre-commit executa `pnpm lint`, `pnpm test` e `pnpm seo:check`; mantenha todos aprovados.
 - `.github/workflows/quality.yml` executa instalação com lockfile congelado, lint, testes, SEO check e build em pull requests e pushes para `master`. Preserve o nome do job `quality`, usado como check obrigatório no GitHub e na Vercel.
