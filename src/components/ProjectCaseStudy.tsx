@@ -43,23 +43,20 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             <li key={highlight}>{highlight}</li>
           ))}
         </ul>
-        <h4 className="experience-summary-card__label project-study__heading">
-          Consultar o código
-        </h4>
-        <p className="project-study__guide">
-          Acesse os arquivos de rotas, cálculos e persistência no GitHub.
-        </p>
-        <div className="project-study__code-links">
-          {study.codeLinks.map(({ label, url, description }) => (
-            <a key={url} href={url} target="_blank" rel="noreferrer">
-              <span>
-                {label}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </span>
-              <span>{description}</span>
-            </a>
-          ))}
-        </div>
+        <details className="project-study__source">
+          <summary>Arquivos no GitHub</summary>
+          <div className="project-study__code-links">
+            {study.codeLinks.map(({ label, url, description }) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer">
+                <span>
+                  {label}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </span>
+                <span>{description}</span>
+              </a>
+            ))}
+          </div>
+        </details>
       </div>
     </>
   )

@@ -43,6 +43,7 @@ export function CardCarousel({
   const lastPosition = useRef<string | null>(null)
   const rootRef = useRef<HTMLElement>(null)
   const focusSelected = useRef(false)
+  const focusedArrow = useRef<'previous' | 'next' | null>(null)
   const [visibleCount, setVisibleCount] = useState(() =>
     getVisibleCount(maxVisible),
   )
@@ -103,6 +104,25 @@ export function CardCarousel({
   }, [expandedIndex, windowStart])
 
   useLayoutEffect(() => {
+    if (!focusedArrow.current) return
+    const current = focusedArrow.current
+    focusedArrow.current = null
+    const nextArrow =
+      current === 'previous' && !hasPrevious
+        ? 'next'
+        : current === 'next' && !hasNext
+          ? 'previous'
+          : null
+    if (nextArrow) {
+      rootRef.current
+        ?.querySelector<HTMLButtonElement>(
+          `.card-carousel__arrow--${nextArrow}`,
+        )
+        ?.focus({ preventScroll: true })
+    }
+  }, [startIndex, hasPrevious, hasNext])
+
+  useLayoutEffect(() => {
     const position = `${startIndex}:${expandedIndex}:${visibleCount}`
     const previous = lastPosition.current
     lastPosition.current = position
@@ -133,12 +153,24 @@ export function CardCarousel({
   }, [startIndex, expandedIndex, visibleCount])
 
   const showPrevious = () => {
+    if (
+      document.activeElement?.classList.contains(
+        'card-carousel__arrow--previous',
+      )
+    ) {
+      focusedArrow.current = 'previous'
+    }
     runCardTransition(() => {
       onNavigate?.()
       setStartIndex((current) => Math.max(0, current - 1))
     })
   }
   const showNext = () => {
+    if (
+      document.activeElement?.classList.contains('card-carousel__arrow--next')
+    ) {
+      focusedArrow.current = 'next'
+    }
     runCardTransition(() => {
       onNavigate?.()
       setStartIndex((current) => Math.min(maxStartIndex, current + 1))
@@ -181,7 +213,7 @@ export function CardCarousel({
   const expandedVisibleIndex =
     expandedIndex === null ? -1 : expandedIndex - windowStart
   const trackStyle = {
-    gridTemplateColumns: visibleItems
+    '--carousel-columns': visibleItems
       .map((_, index) => {
         if (!hasExpandedItem) return 'minmax(0, 1fr)'
         return index === expandedVisibleIndex
@@ -212,6 +244,15 @@ export function CardCarousel({
             return (
               <fieldset
                 className="card-carousel__item"
+                data-position={
+                  hasExpandedItem
+                    ? itemIndex === expandedIndex
+                      ? 'active'
+                      : itemIndex < expandedIndex
+                        ? 'previous'
+                        : 'next'
+                    : undefined
+                }
                 key={itemLabels[itemIndex]}
                 style={{ viewTransitionName: `${motionId}-item-${itemIndex}` }}
               >
@@ -225,42 +266,41 @@ export function CardCarousel({
         </div>
       </div>
 
-      {!hasExpandedItem && hasPrevious && (
+      <div
+        className="card-carousel__footer"
+        hidden={hasExpandedItem || children.length <= visibleCount}
+      >
         <button
           className="card-carousel__arrow card-carousel__arrow--previous"
           type="button"
           onClick={showPrevious}
           aria-label="Ver itens anteriores"
+          hidden={!hasPrevious}
         >
-          <ArrowLeft aria-hidden="true" size={21} />
+          <ArrowLeft aria-hidden="true" size={20} />
         </button>
-      )}
-      {!hasExpandedItem && hasNext && (
+        <div className="card-carousel__position" aria-live="polite">
+          <span className="sr-only">
+            Itens {windowStart + 1} a {windowStart + visibleItems.length} de{' '}
+            {children.length}
+          </span>
+          <span className="card-carousel__progress" aria-hidden="true">
+            <span style={{ width: `${progress}%` }} />
+          </span>
+        </div>
         <button
           className="card-carousel__arrow card-carousel__arrow--next"
           type="button"
           onClick={showNext}
           aria-label="Ver próximos itens"
+          hidden={!hasNext}
         >
-          <ArrowRight aria-hidden="true" size={21} />
+          <ArrowRight aria-hidden="true" size={20} />
         </button>
-      )}
-
-      <div className="card-carousel__footer" aria-live="polite">
-        {hasExpandedItem && (
-          <span className="sr-only">
-            Detalhes de {itemLabels[expandedIndex]}
-          </span>
-        )}
-        <span className="card-carousel__progress" aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
-        </span>
-        <span>
-          {String(windowStart + 1).padStart(2, '0')}—
-          {String(windowStart + visibleItems.length).padStart(2, '0')} /{' '}
-          {String(children.length).padStart(2, '0')}
-        </span>
       </div>
+      <span className="sr-only" aria-live="polite">
+        {hasExpandedItem ? `Detalhes de ${itemLabels[expandedIndex]}` : ''}
+      </span>
     </section>
   )
 }

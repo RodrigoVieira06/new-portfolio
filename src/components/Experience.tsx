@@ -9,10 +9,7 @@ export function Experience() {
   const [selectedIndex, setSelectedIndex] = useAnimatedCardSelection()
   return (
     <section className="section experience" id="experiencia">
-      <SectionHeading
-        title="Experiência profissional"
-        description="Da automação de testes ao desenvolvimento de interfaces, bibliotecas de componentes e microfrontends."
-      />
+      <SectionHeading title="Experiência profissional" />
       <CardCarousel
         label="Experiências profissionais"
         itemLabels={experiences.map(({ company }) => company)}
@@ -50,7 +47,7 @@ export function Experience() {
             }
           >
             <div className="experience-summary-card__context">
-              <p className="experience-summary-card__label">Contexto</p>
+              <h4 className="experience-summary-card__label">Contexto</h4>
               <p>{experience.summary}</p>
               {experience.previousRoles && (
                 <div className="experience-summary-card__history">
@@ -68,7 +65,7 @@ export function Experience() {
               )}
             </div>
             <div className="experience-summary-card__activities">
-              <p className="experience-summary-card__label">Contribuições</p>
+              <h4 className="experience-summary-card__label">Contribuições</h4>
               <ul>
                 {experience.highlights.map((item) => (
                   <li key={item}>{item}</li>

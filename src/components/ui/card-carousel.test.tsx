@@ -31,6 +31,9 @@ describe('CardCarousel', () => {
     expect(screen.queryByText('Primeiro card')).not.toBeInTheDocument()
     expect(screen.getByText('Quarto card')).toBeVisible()
     expect(
+      screen.getByRole('button', { name: 'Ver itens anteriores' }),
+    ).toHaveFocus()
+    expect(
       screen.queryByRole('button', { name: 'Ver próximos itens' }),
     ).not.toBeInTheDocument()
     expect(

@@ -4,10 +4,7 @@ import { SectionHeading } from './SectionHeading'
 export function Education() {
   return (
     <section className="section education" id="formacao">
-      <SectionHeading
-        title="Formação acadêmica"
-        description="Graduação em Análise e Desenvolvimento de Sistemas pela FAETERJ-Rio e formação técnica pelo IFRJ."
-      />
+      <SectionHeading title="Formação acadêmica" />
       <div className="education__grid">
         {education.map((item) => (
           <article className="education-card" key={item.institution}>

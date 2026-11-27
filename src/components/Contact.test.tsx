@@ -52,7 +52,10 @@ describe('Contact', () => {
     expect(
       await screen.findByText('Informe um nome com pelo menos 2 caracteres.'),
     ).toBeInTheDocument()
-    expect(screen.getByText('Digite um e-mail válido.')).toBeInTheDocument()
+    const email = screen.getByRole('textbox', { name: 'Seu e-mail' })
+    expect(email).toHaveAttribute('type', 'email')
+    expect(email).toHaveAttribute('autocomplete', 'email')
+    expect(email).toHaveAccessibleDescription('Digite um e-mail válido.')
     expect(
       screen.getByText('Escreva uma mensagem com pelo menos 10 caracteres.'),
     ).toBeInTheDocument()

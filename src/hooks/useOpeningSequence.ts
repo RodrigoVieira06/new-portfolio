@@ -1,36 +1,37 @@
 import { useEffect, useState } from 'react'
 
-export type OpeningStage =
-  | 'empty'
-  | 'title'
-  | 'portrait'
-  | 'description'
-  | 'complete'
+const openingStages = ['title', 'portrait', 'description', 'complete'] as const
+export type OpeningStage = 'empty' | (typeof openingStages)[number]
+const openingKey = 'portfolio-opening-seen'
 
-const openingStages: OpeningStage[] = [
-  'title',
-  'portrait',
-  'description',
-  'complete',
-]
-
-export function useOpeningSequence() {
-  const [stage, setStage] = useState<OpeningStage>('empty')
+export function useOpeningSequence(): OpeningStage {
+  const [stage, setStage] = useState<OpeningStage>(() =>
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
+    localStorage.getItem(openingKey)
+      ? 'complete'
+      : 'empty',
+  )
 
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setStage('complete')
-      return
-    }
+    if (stage === 'complete') localStorage.setItem(openingKey, '1')
+  }, [stage])
 
-    const timers = openingStages.map((nextStage, index) =>
-      window.setTimeout(() => setStage(nextStage), (index + 1) * 1000),
+  useEffect(() => {
+    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (motionQuery?.matches || localStorage.getItem(openingKey)) return
+
+    const timers = openingStages.map((next, index) =>
+      window.setTimeout(() => setStage(next), (index + 1) * 1000),
     )
-
+    const finishWithReducedMotion = (event: MediaQueryListEvent) => {
+      if (!event.matches) return
+      for (const timer of timers) window.clearTimeout(timer)
+      setStage('complete')
+    }
+    motionQuery?.addEventListener?.('change', finishWithReducedMotion)
     return () => {
-      timers.forEach((timer) => {
-        window.clearTimeout(timer)
-      })
+      for (const timer of timers) window.clearTimeout(timer)
+      motionQuery?.removeEventListener?.('change', finishWithReducedMotion)
     }
   }, [])
 

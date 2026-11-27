@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Header } from './Header'
 
 let observerCallback: IntersectionObserverCallback
@@ -73,5 +74,30 @@ describe('Header', () => {
     expect(
       screen.getByRole('link', { name: 'Página inicial' }),
     ).toContainElement(document.querySelector('.brand__logo'))
+  })
+  it('abre o menu, restaura o foco com Escape e fecha ao selecionar uma seção', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Header theme="light" onThemeToggle={jest.fn()} />
+        <section id="portfolio" aria-label="Projetos" />
+      </>,
+    )
+
+    const menu = screen.getByRole('button', { name: 'Abrir menu' })
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await user.click(menu)
+    expect(menu).toHaveAttribute('aria-expanded', 'true')
+
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Sobre' })).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(menu).toHaveFocus()
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(menu)
+    await user.click(screen.getByRole('link', { name: 'Projetos' }))
+    expect(screen.getByRole('region', { name: 'Projetos' })).toHaveFocus()
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
   })
 })

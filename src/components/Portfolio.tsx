@@ -12,10 +12,7 @@ export function Portfolio() {
   const [selectedIndex, setSelectedIndex] = useAnimatedCardSelection()
   return (
     <section className="section work" id="portfolio">
-      <SectionHeading
-        title="Projetos"
-        description="Aplicações que desenvolvi em projetos freelance, pessoais e acadêmicos."
-      />
+      <SectionHeading title="Projetos" />
       <CardCarousel
         label="Projetos"
         itemLabels={projects.map(({ name }) => name)}
@@ -79,6 +76,16 @@ export function Portfolio() {
               setSelectedIndex((current) => (current === index ? null : index))
             }
           >
+            <div className="project-preview">
+              <img
+                src={project.preview.src}
+                alt={project.preview.alt}
+                width={project.preview.width}
+                height={project.preview.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             {project.caseStudy ? (
               <ProjectCaseStudy project={project} />
             ) : (

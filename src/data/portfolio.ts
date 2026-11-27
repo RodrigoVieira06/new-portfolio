@@ -5,7 +5,10 @@ import levvaLogo from '../assets/experience/levva.png'
 import nasajonLogo from '../assets/experience/nasajon.png'
 import quayLogo from '../assets/experience/quay.png'
 import lipcatLogo from '../assets/projects/lipcat.png'
+import lipcatPreview from '../assets/projects/lipcat-site.webp'
 import meuDinheiroLogo from '../assets/projects/meu-dinheiro.png'
+import meuDinheiroPreview from '../assets/projects/meu-dinheiro-painel.webp'
+import wppDiscretoPreview from '../assets/projects/wpp-ajustes.webp'
 import wppDiscretoLogo from '../assets/projects/wpp-discreto.png'
 
 export type Experience = {
@@ -34,6 +37,7 @@ export type ProjectCaseStudy = {
 
 export type Project = {
   caseStudy?: ProjectCaseStudy
+  preview: { src: string; alt: string; width: number; height: number }
   category: string
   primaryTechnologies: string[]
   technologyLabels?: Record<string, string>
@@ -59,7 +63,7 @@ export type Education = {
   imageHeight: number
 }
 
-export type Skill = { name: string; category: string; iconUrl: string }
+export type Skill = { name: string; category: string; iconUrl?: string }
 
 export const profile = {
   links: {
@@ -68,11 +72,10 @@ export const profile = {
   },
   role: 'Desenvolvedor Frontend Sênior',
   introduction:
-    'Desenvolvo aplicações web com React e TypeScript. Trabalho com microfrontends, bibliotecas de componentes e integração com APIs e BFFs.',
+    'Desenvolvo aplicações web com React e TypeScript, incluindo microfrontends e bibliotecas de componentes.',
   biography: [
-    'Comecei em tecnologia em 2019, com automação de testes em sistemas ERP. Em 2022, passei a trabalhar com desenvolvimento frontend. Hoje sou Desenvolvedor Frontend Sênior na Hitss Brasil.',
-    'Estruturo aplicações React, defino padrões para microfrontends e desenvolvo bibliotecas de componentes. Também trabalho na integração com APIs e em BFFs com NestJS e FastAPI.',
-    'Também escrevo testes unitários e de componentes. Orientei desenvolvedores juniores e conduzi apresentações técnicas, além de acompanhar um produto desde a concepção até o uso em produção pelo cliente.',
+    'Comecei em tecnologia em 2019, automatizando testes de sistemas ERP na Nasajon. Em 2022, passei a desenvolver interfaces para sistemas internos e de RH.',
+    'Na Hitss Brasil, acompanhei um sistema de gestão de redes da concepção ao uso em produção. Também orientei desenvolvedores juniores e conduzi apresentações técnicas para a equipe.',
   ],
 }
 
@@ -86,14 +89,13 @@ export const experiences: Experience[] = [
     imageWidth: 976,
     imageHeight: 976,
     summary:
-      'Na Hitss Brasil, desenvolvo o frontend de um sistema de gestão de redes para a Claro. A aplicação usa React e microfrontends organizados em repositórios separados.',
+      'Na Hitss Brasil, desenvolvo o frontend de um sistema de gestão de redes para a Claro. Trabalho na estrutura das microaplicações e na integração com o backend.',
     highlights: [
-      'Estruturei o frontend em React, com repositórios separados e microfrontends integrados por Vite Module Federation.',
-      'Criei a base das microaplicações e defini padrões com React Router, Zustand, React Hook Form, Zod e Axios, além de testes com Jest e React Testing Library.',
-      'Desenvolvi integrações com BFFs em NestJS e FastAPI e participei da implementação da arquitetura do frontend.',
-      'Orientei desenvolvedores juniores e conduzi apresentações técnicas e demonstrações para a equipe e outras pessoas envolvidas no projeto.',
+      'Estruturei as microaplicações React em repositórios separados e usei Vite Module Federation para integrá-las.',
+      'Defini padrões de navegação, estado, formulários e consumo de APIs. Usei Jest e React Testing Library para testar os componentes.',
+      'Implementei a integração do frontend com serviços em NestJS e FastAPI.',
+      'Fiz demonstrações do sistema para a equipe e outras pessoas envolvidas no projeto.',
       'Criei uma biblioteca interna de componentes com React, Rspack e Storybook, distribuída como pacote NPM em um Nexus privado.',
-      'Contribuí para o desenvolvimento do produto desde a concepção até o uso em produção pelo cliente.',
     ],
   },
   {
@@ -107,7 +109,7 @@ export const experiences: Experience[] = [
     summary:
       'Na Levva, trabalhei em um UI Kit interno para distribuir componentes React entre aplicações, com pacotes NPM gerenciados por Lerna.',
     highlights: [
-      'Desenvolvi componentes reutilizáveis com React, TypeScript e Ant Design para o UI Kit.',
+      'Desenvolvi componentes com Ant Design para uso em mais de uma aplicação.',
       'Implementei testes unitários e de componentes com Jest e React Testing Library.',
       'Configurei o build com Rollup, documentei os componentes no Storybook e padronizei o código com ESLint e Prettier.',
     ],
@@ -161,6 +163,12 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     name: 'Wpp Discreto',
+    preview: {
+      src: wppDiscretoPreview,
+      alt: 'Painel da extensão Wpp Discreto com ajustes de desfoque e apelidos',
+      width: 380,
+      height: 600,
+    },
     productionUrl: 'https://wpp-discreto.vercel.app/',
     technologyLabels: { 'Chrome Extensions / Manifest V3': 'Manifest V3' },
     primaryTechnologies: [
@@ -194,6 +202,12 @@ export const projects: Project[] = [
   },
   {
     name: 'LIPCAT',
+    preview: {
+      src: lipcatPreview,
+      alt: 'Página inicial do site público do laboratório LIPCAT',
+      width: 1120,
+      height: 507,
+    },
     productionUrl: 'https://www.lipcat.com.br/',
     primaryTechnologies: ['React', 'Next.js', 'TypeScript'],
     category: 'Desenvolvimento web',
@@ -212,14 +226,19 @@ export const projects: Project[] = [
     summary:
       'Desenvolvi a página de apresentação e as interfaces de um sistema interno para o LIPCAT, laboratório de análises da UFRJ, com integração a APIs.',
     highlights: [
-      'Construí as interfaces com React, Next.js e TypeScript.',
+      'Defini o layout do site público e das telas do sistema interno.',
       'Implementei layouts responsivos com Tailwind CSS e Material Design.',
       'Adicionei suporte a múltiplos idiomas com i18n.',
-      'Defini os layouts da página de apresentação e do sistema interno.',
     ],
   },
   {
     name: 'Meu Dinheiro',
+    preview: {
+      src: meuDinheiroPreview,
+      alt: 'Painel do Meu Dinheiro com saldo, médias mensais e gráfico anual',
+      width: 476,
+      height: 961,
+    },
     primaryTechnologies: ['Flutter', 'Dart', 'Cloud Firestore'],
     category: 'Aplicativo de finanças pessoais',
     context: 'TCC / 2022',
@@ -240,14 +259,12 @@ export const projects: Project[] = [
     repositoryUrl:
       'https://github.com/RodrigoVieira06/projeto-controle-financeiro',
     highlights: [
-      'Cadastro de receitas e despesas com categorias e formas de pagamento.',
-      'Organização de cartões de crédito e débito e consulta das movimentações por mês e ano.',
-      'Painel com saldo, médias mensais e gráfico das movimentações ao longo do ano.',
-      'Gráficos de distribuição das receitas e despesas por categoria e dos gastos por cartão.',
+      'Registro de movimentações por categoria, cartão, mês e ano.',
+      'Painel com saldo, médias mensais e gráficos por categoria e cartão.',
     ],
     caseStudy: {
       background:
-        'Criei o Meu Dinheiro como TCC de Análise e Desenvolvimento de Sistemas na FAETERJ-Rio, em 2022. Usei como referência uma planilha que eu mantinha para organizar minhas finanças. O aplicativo reúne esses registros em resumos mensais e gráficos.',
+        'Criei o Meu Dinheiro como TCC de Análise e Desenvolvimento de Sistemas na FAETERJ-Rio, em 2022. O ponto de partida foi uma planilha que eu usava para organizar minhas finanças.',
       availability: 'Código público · Sem versão em produção',
       decisions: [
         {
@@ -310,7 +327,7 @@ export const skills: Skill[] = [
   ['JavaScript', 'Linguagem', 'javascript'],
   ['Angular', 'Frontend', 'angular'],
   ['Next.js', 'Frontend', 'nextdotjs'],
-  ['Zustand', 'Estado', 'react'],
+  ['Zustand', 'Estado', ''],
   ['React Hook Form', 'Formulários', 'reacthookform'],
   ['Zod', 'Validação', 'zod'],
   ['Axios', 'Integração', 'axios'],
@@ -326,5 +343,5 @@ export const skills: Skill[] = [
 ].map(([name, category, icon]) => ({
   name,
   category,
-  iconUrl: `https://cdn.simpleicons.org/${icon}/0D625D`,
+  iconUrl: icon ? `https://cdn.simpleicons.org/${icon}/0D625D` : undefined,
 }))

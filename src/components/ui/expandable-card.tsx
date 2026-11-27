@@ -67,6 +67,22 @@ export function ExpandableCard({
         <p className="expandable-card__introduction">{introduction}</p>
       )}
       {summaryContent}
+      <div className="experience-summary-card__footer">
+        <button
+          className="experience-summary-card__trigger"
+          type="button"
+          aria-label={`${expanded ? 'Ocultar' : 'Ver'} detalhes ${actionLabel}`}
+          aria-expanded={expanded}
+          aria-controls={expanded ? `${id}-details` : undefined}
+          onClick={onToggle}
+        >
+          <span>{expanded ? 'Ocultar detalhes' : 'Ver detalhes'}</span>
+          <ChevronDown size={17} aria-hidden="true" />
+        </button>
+        {actions && (
+          <div className="experience-summary-card__actions">{actions}</div>
+        )}
+      </div>
       {expanded && (
         <section
           className="experience-summary-card__details"
@@ -76,23 +92,6 @@ export function ExpandableCard({
           {children}
         </section>
       )}
-      <div className="experience-summary-card__footer">
-        {actions && (
-          <div className="experience-summary-card__actions">{actions}</div>
-        )}
-        <span className="experience-summary-card__cue" aria-hidden="true">
-          <span>{expanded ? 'Ocultar detalhes' : 'Ver detalhes'}</span>
-          <ChevronDown size={17} />
-        </span>
-      </div>
-      <button
-        className="experience-summary-card__trigger"
-        type="button"
-        aria-label={`${expanded ? 'Ocultar' : 'Ver'} detalhes ${actionLabel}`}
-        aria-expanded={expanded}
-        aria-controls={expanded ? `${id}-details` : undefined}
-        onClick={onToggle}
-      />
     </article>
   )
 }

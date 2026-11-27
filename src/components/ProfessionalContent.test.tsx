@@ -10,23 +10,19 @@ describe('Conteúdo profissional', () => {
   it('explica a progressão de testes para frontend e as responsabilidades atuais', () => {
     render(<About />)
     expect(
+      screen.getByText(/Comecei em tecnologia em 2019, automatizando testes/),
+    ).toBeVisible()
+    expect(
+      screen.getByText(/Em 2022, passei a desenvolver interfaces/),
+    ).toBeVisible()
+    expect(
       screen.getByText(
-        /Comecei em tecnologia em 2019, com automação de testes/,
+        /Na Hitss Brasil, acompanhei um sistema de gestão de redes/,
       ),
     ).toBeVisible()
     expect(
       screen.getByText(
-        /Em 2022, passei a trabalhar com desenvolvimento frontend/,
-      ),
-    ).toBeVisible()
-    expect(
-      screen.getByText(
-        /Hoje sou Desenvolvedor Frontend Sênior na Hitss Brasil/,
-      ),
-    ).toBeVisible()
-    expect(
-      screen.getByText(
-        /Orientei desenvolvedores juniores e conduzi apresentações técnicas/,
+        /orientei desenvolvedores juniores e conduzi apresentações técnicas/,
       ),
     ).toBeVisible()
     expect(
@@ -90,7 +86,7 @@ describe('Conteúdo profissional', () => {
       .closest('article')
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
     expect(
-      screen.queryByText(/Estruturei o frontend em React/i),
+      screen.queryByText(/Estruturei as microaplicações React/i),
     ).not.toBeInTheDocument()
 
     await user.click(trigger)
@@ -98,7 +94,9 @@ describe('Conteúdo profissional', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
     expect(hitssCard).toHaveClass('is-expanded')
     expect(levvaCard).toHaveClass('is-minimized')
-    expect(screen.getByText(/Estruturei o frontend em React/i)).toBeVisible()
+    expect(
+      screen.getByText(/Estruturei as microaplicações React/i),
+    ).toBeVisible()
 
     await user.click(
       screen.getByRole('button', {
@@ -108,7 +106,7 @@ describe('Conteúdo profissional', () => {
     expect(hitssCard).not.toHaveClass('is-expanded')
     expect(levvaCard).not.toHaveClass('is-minimized')
     expect(
-      screen.queryByText(/Estruturei o frontend em React/i),
+      screen.queryByText(/Estruturei as microaplicações React/i),
     ).not.toBeInTheDocument()
   })
 
@@ -305,7 +303,7 @@ describe('Conteúdo profissional', () => {
     ).not.toBeInTheDocument()
     expect(
       screen.getByText(
-        'Construí as interfaces com React, Next.js e TypeScript.',
+        'Defini o layout do site público e das telas do sistema interno.',
       ),
     ).toBeVisible()
     await user.keyboard(' ')
@@ -393,11 +391,18 @@ describe('Conteúdo profissional', () => {
       }),
     )
     expect(study.getByText(/Criei o Meu Dinheiro como TCC/)).toBeVisible()
+    expect(
+      study.getByRole('img', { name: /Painel do Meu Dinheiro/ }),
+    ).toHaveAttribute('loading', 'lazy')
     expect(study.getByText(/FAETERJ-Rio, em 2022/)).toBeVisible()
     expect(study.getByText('Flutter Modular')).toBeVisible()
     expect(
       study.getByRole('heading', { name: 'Recursos implementados' }),
     ).toBeVisible()
+    const files = study.getByText('Arquivos no GitHub')
+    expect(files.closest('details')).not.toHaveAttribute('open')
+    await user.click(files)
+    expect(files.closest('details')).toHaveAttribute('open')
     expect(
       study.getByRole('link', { name: /Rotas e módulos/ }),
     ).toHaveAttribute(

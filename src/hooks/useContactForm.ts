@@ -4,10 +4,14 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 export const contactSchema = z.object({
-  name: z.string().min(2, 'Informe um nome com pelo menos 2 caracteres.'),
-  email: z.string().email('Digite um e-mail válido.'),
+  name: z
+    .string()
+    .trim()
+    .min(2, 'Informe um nome com pelo menos 2 caracteres.'),
+  email: z.string().trim().email('Digite um e-mail válido.'),
   message: z
     .string()
+    .trim()
     .min(10, 'Escreva uma mensagem com pelo menos 10 caracteres.'),
 })
 export type ContactValues = z.infer<typeof contactSchema>

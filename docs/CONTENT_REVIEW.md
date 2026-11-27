@@ -41,3 +41,5 @@ Os PDFs apresentam diferenças de período para QUAY e LIPCAT. Esta revisão de 
 O formulário continua usando `mailto:`, sem backend ou envio pelo site. A alteração das mensagens não amplia suas garantias de funcionamento.
 
 Após a revisão editorial, Rodrigo confirmou que o LIPCAT é um projeto freelance para um laboratório de análises da UFRJ. A classificação e o resumo foram atualizados na fonte de dados; o link público leva ao site em produção, sem divulgar o código.
+
+Na revisão seguinte, a abertura passou a concentrar o foco técnico. Sobre mim resume a passagem de testes para frontend, o trabalho até produção e a orientação de juniores. A experiência na Hitss separa a estrutura das microaplicações, as integrações e a biblioteca de componentes. Os projetos usam capturas reais nos detalhes e a lista de arquivos do TCC fica em uma abertura própria, com acesso ao repositório também no resumo.

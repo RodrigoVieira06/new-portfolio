@@ -22,23 +22,28 @@ export function App() {
     localStorage.setItem('theme', theme)
   }, [theme])
 
-  const openingStage = useOpeningSequence()
-  const isOpening = openingStage !== 'complete'
+  const stage = useOpeningSequence()
+  const isOpening = stage !== 'complete'
 
   return (
     <div
       className={isOpening ? 'app app--opening' : 'app'}
-      data-opening-stage={openingStage}
+      data-opening-stage={stage}
     >
       <ParticleBackground />
       {!isOpening && (
-        <Header
-          theme={theme}
-          onThemeToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-        />
+        <>
+          <a className="skip-link" href="#conteudo">
+            Pular para o conteúdo
+          </a>
+          <Header
+            theme={theme}
+            onThemeToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          />
+        </>
       )}
-      <main>
-        <Hero openingStage={openingStage} />
+      <main id="conteudo" tabIndex={-1}>
+        <Hero />
         {!isOpening && (
           <>
             <About />

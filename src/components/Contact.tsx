@@ -18,10 +18,6 @@ export function Contact() {
       <SectionHeading title="Contato" />
       <div className="contact__layout">
         <div className="text-backdrop">
-          <p className="lead">
-            Fale comigo por e-mail ou telefone. No GitHub, você encontra o
-            código dos meus projetos públicos.
-          </p>
           <div className="contact__links">
             <a href="mailto:rodrigovlima06@gmail.com">
               <Mail size={19} /> rodrigovlima06@gmail.com
@@ -37,41 +33,59 @@ export function Contact() {
             </a>
           </div>
         </div>
-        <form onSubmit={onSubmit} noValidate>
+        <form className="text-backdrop" onSubmit={onSubmit} noValidate>
           <label htmlFor="contact-name">
             Seu nome
             <Input
               {...register('name')}
               id="contact-name"
+              required
+              autoComplete="name"
+              aria-describedby={errors.name ? 'contact-name-error' : undefined}
               aria-invalid={!!errors.name}
-              placeholder="Nome e sobrenome"
             />
           </label>
-          {errors.name && <p className="field-error">{errors.name.message}</p>}
+          {errors.name && (
+            <p className="field-error" id="contact-name-error">
+              {errors.name.message}
+            </p>
+          )}
           <label htmlFor="contact-email">
             Seu e-mail
             <Input
               {...register('email')}
               id="contact-email"
+              required
+              type="email"
+              autoComplete="email"
+              aria-describedby={
+                errors.email ? 'contact-email-error' : undefined
+              }
               aria-invalid={!!errors.email}
-              placeholder="voce@exemplo.com"
             />
           </label>
           {errors.email && (
-            <p className="field-error">{errors.email.message}</p>
+            <p className="field-error" id="contact-email-error">
+              {errors.email.message}
+            </p>
           )}
           <label htmlFor="contact-message">
             Sua mensagem
             <Textarea
               {...register('message')}
               id="contact-message"
+              required
+              aria-describedby={
+                errors.message ? 'contact-message-error' : undefined
+              }
               aria-invalid={!!errors.message}
-              placeholder="Escreva sua mensagem."
               rows={4}
             />
           </label>
           {errors.message && (
-            <p className="field-error">{errors.message.message}</p>
+            <p className="field-error" id="contact-message-error">
+              {errors.message.message}
+            </p>
           )}
           <p className="contact__form-note text-backdrop">
             O formulário prepara um e-mail no seu aplicativo. Você revisa a
@@ -80,12 +94,10 @@ export function Contact() {
           <Button type="submit">
             Preparar e-mail <Send size={17} />
           </Button>
-          {sent && (
-            <p className="success-message" role="status">
-              Conclua o envio no seu aplicativo de e-mail. Se ele não abrir,
-              escreva para rodrigovlima06@gmail.com.
-            </p>
-          )}
+          <p className="contact__status" role="status">
+            {sent &&
+              'Conclua o envio no seu aplicativo de e-mail. Se ele não abrir, entre em contato pelo e-mail da seção.'}
+          </p>
         </form>
       </div>
     </section>

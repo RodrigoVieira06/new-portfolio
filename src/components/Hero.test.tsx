@@ -3,7 +3,7 @@ import { Hero } from './Hero'
 
 describe('Hero', () => {
   it('exibe o retrato de Rodrigo sem o conteúdo textual do card anterior', () => {
-    render(<Hero openingStage="complete" />)
+    render(<Hero />)
 
     expect(
       screen.getByRole('img', { name: 'Rodrigo Vieira Lima' }),
@@ -17,7 +17,7 @@ describe('Hero', () => {
   })
 
   it('mantém o link do LinkedIn junto ao retrato', () => {
-    render(<Hero openingStage="complete" />)
+    render(<Hero />)
 
     expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
       'href',

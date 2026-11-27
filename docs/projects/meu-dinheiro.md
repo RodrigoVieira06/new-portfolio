@@ -13,6 +13,7 @@ O portfólio apresenta o aplicativo de finanças pessoais desenvolvido por Rodri
 - [Rotas e módulos](https://github.com/RodrigoVieira06/projeto-controle-financeiro/blob/master/lib/core/module/app_module.dart).
 - [Cálculos do painel](https://github.com/RodrigoVieira06/projeto-controle-financeiro/blob/master/lib/screens/home/stores/visaogeral_store.dart).
 - [Persistência de movimentações](https://github.com/RodrigoVieira06/projeto-controle-financeiro/blob/master/lib/services/movimentacoes_service.dart).
+- Captura do painel extraída da figura 8 da monografia, publicada como `src/assets/projects/meu-dinheiro-painel.webp`.
 - Logo completa fornecida por Rodrigo, preservada em `src/assets/projects/meu-dinheiro.png` (393 × 357).
 
 ## Limites da apresentação

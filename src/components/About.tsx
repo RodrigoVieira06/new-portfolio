@@ -1,5 +1,15 @@
 import { profile, skills } from '../data/portfolio'
 import { SectionHeading } from './SectionHeading'
+
+const featuredSkills = new Set([
+  'React',
+  'TypeScript',
+  'Angular',
+  'Next.js',
+  'Jest e RTL',
+  'Storybook',
+])
+
 export function About() {
   return (
     <section className="section about" id="sobre">
@@ -12,24 +22,37 @@ export function About() {
             </p>
           ))}
         </div>
-        <div className="skills-grid">
-          {skills.map(({ name, category, iconUrl }) => (
-            <article className="skill-card" key={name}>
-              <img
-                className="skill-card__icon"
-                src={iconUrl}
-                alt=""
-                width={23}
-                height={23}
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <strong>{name}</strong>
-                <span>{category}</span>
-              </div>
-            </article>
-          ))}
+        <div className="about__skills text-backdrop">
+          <h3>Tecnologias e ferramentas</h3>
+          <ul className="skills-grid">
+            {skills
+              .filter(({ name }) => featuredSkills.has(name))
+              .map(({ name, iconUrl }) => (
+                <li className="skill-card" key={name}>
+                  {iconUrl && (
+                    <img
+                      src={iconUrl}
+                      alt=""
+                      width={22}
+                      height={22}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <strong>{name}</strong>
+                </li>
+              ))}
+          </ul>
+          <details className="about__toolset">
+            <summary>Outras tecnologias</summary>
+            <ul className="about__toolset-list">
+              {skills
+                .filter(({ name }) => !featuredSkills.has(name))
+                .map(({ name }) => (
+                  <li key={name}>{name}</li>
+                ))}
+            </ul>
+          </details>
         </div>
       </div>
     </section>
