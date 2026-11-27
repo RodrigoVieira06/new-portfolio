@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Education } from './components/Education'
@@ -17,7 +17,7 @@ export function App() {
       : 'light'
   })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
@@ -38,7 +38,10 @@ export function App() {
           </a>
           <Header
             theme={theme}
-            onThemeToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onThemeToggle={() => {
+              document.documentElement.classList.add('animate-theme')
+              setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+            }}
           />
         </>
       )}

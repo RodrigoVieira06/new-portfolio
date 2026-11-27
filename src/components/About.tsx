@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { profile, skills } from '../data/portfolio'
 import { SectionHeading } from './SectionHeading'
 
@@ -44,14 +45,19 @@ export function About() {
               ))}
           </ul>
           <details className="about__toolset">
-            <summary>Outras tecnologias</summary>
-            <ul className="about__toolset-list">
-              {skills
-                .filter(({ name }) => !featuredSkills.has(name))
-                .map(({ name }) => (
-                  <li key={name}>{name}</li>
-                ))}
-            </ul>
+            <summary>
+              <ChevronDown size={16} aria-hidden="true" />
+              Outras tecnologias
+            </summary>
+            <div className="about__toolset-panel">
+              <ul className="about__toolset-list">
+                {skills
+                  .filter(({ name }) => !featuredSkills.has(name))
+                  .map(({ name }) => (
+                    <li key={name}>{name}</li>
+                  ))}
+              </ul>
+            </div>
           </details>
         </div>
       </div>

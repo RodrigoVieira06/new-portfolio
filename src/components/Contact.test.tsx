@@ -3,6 +3,19 @@ import { contactSchema } from '../hooks/useContactForm'
 import { Contact } from './Contact'
 
 describe('Contact', () => {
+  it('linka o número de contato no WhatsApp com o ícone da marca', () => {
+    render(<Contact />)
+
+    const whatsapp = screen.getByRole('link', {
+      name: '(21) 99001-2455 no WhatsApp',
+    })
+    expect(whatsapp).toHaveAttribute('href', 'https://wa.me/5521990012455')
+    expect(whatsapp).toHaveTextContent(/^\(21\) 99001-2455$/)
+    expect(
+      whatsapp.querySelector('[data-brand="whatsapp"]'),
+    ).toBeInTheDocument()
+  })
+
   it('oferece LinkedIn e GitHub com os ícones de cada marca', () => {
     render(<Contact />)
     const linkedin = screen.getByRole('link', { name: /linkedin.com/i })

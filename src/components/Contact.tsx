@@ -1,4 +1,4 @@
-import { Mail, Phone, Send } from 'lucide-react'
+import { Mail, Send } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import { useContactForm } from '../hooks/useContactForm'
 import { SectionHeading } from './SectionHeading'
@@ -22,8 +22,13 @@ export function Contact() {
             <a href="mailto:rodrigovlima06@gmail.com">
               <Mail size={19} /> rodrigovlima06@gmail.com
             </a>
-            <a href="tel:+5521990012455">
-              <Phone size={19} /> (21) 99001-2455
+            <a
+              href={profile.links.whatsapp}
+              aria-label="(21) 99001-2455 no WhatsApp"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <BrandIcon name="whatsapp" /> (21) 99001-2455
             </a>
             <a href={profile.links.github} target="_blank" rel="noreferrer">
               <BrandIcon name="github" /> github.com/RodrigoVieira06

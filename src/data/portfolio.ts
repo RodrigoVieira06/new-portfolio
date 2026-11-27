@@ -69,6 +69,7 @@ export const profile = {
   links: {
     github: 'https://github.com/RodrigoVieira06',
     linkedin: 'https://www.linkedin.com/in/rodrigovieira12/',
+    whatsapp: 'https://wa.me/5521990012455',
   },
   role: 'Desenvolvedor Frontend Sênior',
   introduction:

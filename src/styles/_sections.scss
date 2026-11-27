@@ -39,14 +39,50 @@
 
 .about__toolset { margin-top: 8px; }
 .about__toolset summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
   width: fit-content;
+  min-height: 44px;
   padding-block: 12px;
+  list-style: none;
   color: var(--accent);
   font-weight: 700;
   font-size: .9375rem;
 }
+.about__toolset summary::-webkit-details-marker { display: none; }
+.about__toolset summary svg { transition: transform .22s var(--motion); }
+.about__toolset[open] summary svg { transform: rotate(180deg); }
 .about__toolset-list { padding-top: 4px; }
+
+@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+  .about__toolset::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    overflow: clip;
+  }
+
+  .about__toolset[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .about__toolset-panel {
+    min-block-size: 0;
+    overflow: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .about__toolset::details-content {
+      transition:
+        grid-template-rows .3s var(--motion),
+        opacity .22s ease-out,
+        content-visibility .3s allow-discrete;
+    }
+  }
+}
 
 .education__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .education-card {

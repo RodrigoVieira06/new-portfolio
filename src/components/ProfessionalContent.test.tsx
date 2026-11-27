@@ -7,6 +7,21 @@ import { Experience } from './Experience'
 import { Portfolio } from './Portfolio'
 
 describe('Conteúdo profissional', () => {
+  it('abre e recolhe a lista de outras tecnologias sem mover o foco', async () => {
+    const user = userEvent.setup()
+    render(<About />)
+
+    const toggle = screen.getByText('Outras tecnologias')
+    const technology = screen.getByText('Zustand')
+    expect(technology).not.toBeVisible()
+
+    await user.click(toggle)
+    expect(technology).toBeVisible()
+    await user.click(toggle)
+    expect(technology).not.toBeVisible()
+    expect(toggle).toHaveFocus()
+  })
+
   it('explica a progressão de testes para frontend e as responsabilidades atuais', () => {
     render(<About />)
     expect(

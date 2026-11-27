@@ -86,5 +86,9 @@ describe('App', () => {
     await user.click(themeButton)
 
     expect(document.documentElement.dataset.theme).not.toBe(initialTheme)
+    expect(localStorage.getItem('theme')).toBe(
+      document.documentElement.dataset.theme,
+    )
+    expect(themeButton).toHaveFocus()
   })
 })

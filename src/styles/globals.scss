@@ -1,24 +1,48 @@
+@use 'sass:map';
 @use 'layout';
 @use 'cards';
 @use 'sections';
 
+$theme-colors: (
+  --background: #f6f8f7,
+  --surface: #fff,
+  --surface-muted: #edf2f0,
+  --text: #171a19,
+  --text-muted: #4a524e,
+  --text-subtle: #626b66,
+  --border: #d5deda,
+  --border-strong: #818d87,
+  --accent: #087a5b,
+  --portrait-shadow: #d4ddd9,
+  --particle-color: rgba(0, 234, 144, .32),
+  --field-error: #a12f26,
+);
+
+@each $token, $initial-color in $theme-colors {
+  @property #{$token} {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: $initial-color;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.animate-theme {
+    transition-property: map.keys($theme-colors);
+    transition-duration: .28s;
+    transition-timing-function: ease-in-out;
+  }
+}
+
 :root {
-  --background: #f6f8f7;
-  --surface: #ffffff;
-  --surface-muted: #edf2f0;
-  --text: #171a19;
-  --text-muted: #4a524e;
-  --text-subtle: #626b66;
-  --border: #d5deda;
-  --border-strong: #818d87;
-  --accent: #087a5b;
+  @each $token, $initial-color in $theme-colors {
+    #{$token}: #{$initial-color};
+  }
+
   --accent-bright: #00ea90;
   --accent-secondary: #0ca579;
   --accent-tertiary: #6b6b6b;
   --accent-ink: #101513;
-  --portrait-shadow: #d4ddd9;
-  --particle-color: rgba(0, 234, 144, .32);
-  --field-error: #a12f26;
   --page-width: 1180px;
   --gutter: clamp(20px, 4vw, 32px);
   --radius: 12px;
